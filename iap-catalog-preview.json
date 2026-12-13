@@ -1,0 +1,42 @@
+{
+  "status": "preview_only",
+  "payments_enabled": false,
+  "products": [
+    {
+      "id": "karma.bank.10000",
+      "type": "bank",
+      "amount": 10000,
+      "proposed_eur": 0.99
+    },
+    {
+      "id": "karma.bank.20000",
+      "type": "bank",
+      "amount": 20000,
+      "proposed_eur": 1.79
+    },
+    {
+      "id": "karma.bank.30000",
+      "type": "bank",
+      "amount": 30000,
+      "proposed_eur": 2.49
+    },
+    {
+      "id": "karma.credits.10",
+      "type": "credits",
+      "amount": 10,
+      "proposed_eur": 0.99
+    },
+    {
+      "id": "karma.credits.20",
+      "type": "credits",
+      "amount": 20,
+      "proposed_eur": 1.79
+    },
+    {
+      "id": "karma.credits.30",
+      "type": "credits",
+      "amount": 30,
+      "proposed_eur": 2.49
+    }
+  ]
+}

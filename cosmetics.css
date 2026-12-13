@@ -1,0 +1,50 @@
+/* KARMA 1.0.30.1: cosmetic artwork and rarity catalogue */
+.app[data-table-skin="linen"] :is(#game,#onlineGame),.profilePreviewTable.linen{background:#101d28 url("./assets/tables/linen.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="linen"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="linen"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.linen{border-color:#7795a2}
+.app[data-card-skin="linen"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.linen{background-image:url("./assets/cards/linen.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#101d28!important}
+.app[data-table-skin="cobalt"] :is(#game,#onlineGame),.profilePreviewTable.cobalt{background:#101a35 url("./assets/tables/cobalt.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="cobalt"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="cobalt"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.cobalt{border-color:#6fa4d1}
+.app[data-card-skin="cobalt"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.cobalt{background-image:url("./assets/cards/cobalt.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#101a35!important}
+.app[data-table-skin="crimson-empire"] :is(#game,#onlineGame),.profilePreviewTable.crimson-empire{background:#21121f url("./assets/tables/crimson-empire.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="crimson-empire"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="crimson-empire"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.crimson-empire{border-color:#c49569}
+.app[data-card-skin="crimson-empire"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.crimson-empire{background-image:url("./assets/cards/crimson-empire.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#21121f!important}
+.app[data-table-skin="emerald-dynasty"] :is(#game,#onlineGame),.profilePreviewTable.emerald-dynasty{background:#0b2527 url("./assets/tables/emerald-dynasty.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="emerald-dynasty"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="emerald-dynasty"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.emerald-dynasty{border-color:#b8a065}
+.app[data-card-skin="emerald-dynasty"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.emerald-dynasty{background-image:url("./assets/cards/emerald-dynasty.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#0b2527!important}
+.app[data-table-skin="frozen-kingdom"] :is(#game,#onlineGame),.profilePreviewTable.frozen-kingdom{background:#162b43 url("./assets/tables/frozen-kingdom.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="frozen-kingdom"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="frozen-kingdom"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.frozen-kingdom{border-color:#95bbd0}
+.app[data-card-skin="frozen-kingdom"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.frozen-kingdom{background-image:url("./assets/cards/frozen-kingdom.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#162b43!important}
+.app[data-table-skin="royal-obsidian"] :is(#game,#onlineGame),.profilePreviewTable.royal-obsidian{background:#111218 url("./assets/tables/royal-obsidian.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="royal-obsidian"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="royal-obsidian"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.royal-obsidian{border-color:#c69b50}
+.app[data-card-skin="royal-obsidian"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.royal-obsidian{background-image:url("./assets/cards/royal-obsidian.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#111218!important}
+.app[data-table-skin="astral-universe"] :is(#game,#onlineGame),.profilePreviewTable.astral-universe{background:#10162f url("./assets/tables/astral-universe.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="astral-universe"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="astral-universe"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.astral-universe{border-color:#9296d7}
+.app[data-card-skin="astral-universe"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.astral-universe{background-image:url("./assets/cards/astral-universe.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#10162f!important}
+.app[data-table-skin="jester-regalia"] :is(#game,#onlineGame),.profilePreviewTable.jester-regalia{background:#181a2b url("./assets/tables/jester-regalia.svg") center/100% 100% no-repeat!important}
+.app[data-table-skin="jester-regalia"] :is(#game,#onlineGame) :is(.board,.myZone){background:transparent!important}
+.app[data-table-skin="jester-regalia"] :is(#game,#onlineGame) :is(.gamehdr,.footer){background:#09141a55}
+.profilePreviewTable.jester-regalia{border-color:#d3ac69}
+.app[data-card-skin="jester-regalia"] :is(.playing.back,.mini.back,.oppCardBack,.motionCard.playing.back),.profilePreviewBack.jester-regalia{background-image:url("./assets/cards/jester-regalia.svg")!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;background-color:#181a2b!important}
+
+.collectionRarityToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px;padding:8px 10px;border:1px solid #536a765c;background:#142b38;border-radius:10px;font-size:12px;color:#c2d4dc}
+.collectionRarityToolbar select{color:#efdbb4;background:#203b49;border:1px solid #657c87;border-radius:8px;padding:7px 8px;font:inherit;max-width:60%;min-height:36px}
+.collectionRarityGroup{margin:14px 0 18px}.collectionRarityHead{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--tier)}.collectionRarityHead:after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--tier),transparent 65%)}.collectionRarityHead small{font-size:11px;letter-spacing:0;color:#9eb4bf}
+.collectionInfo .collectionMeta{display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap}.collectionNew{font-size:9px;color:#d9c18e;letter-spacing:.5px;font-weight:800}.collectionOwned{font-size:10px;color:#9bd8b4;font-weight:700}
+.collectionArt .profilePreviewTable{width:auto;height:100px;aspect-ratio:8/15;max-width:88%;border-radius:8px}.collectionArt .profilePreviewTable:not([class*=" "]){width:66px}
+#skinPreviewDialog .profilePreviewTable{height:min(36dvh,250px);width:auto;aspect-ratio:8/15;max-width:95%;border-radius:10px;box-shadow:0 8px 23px #0009}
+#skinPreviewDialog .collectionFrame{width:100px;height:100px;font-size:45px}
+@media(max-width:350px){.collectionArt .profilePreviewTable{height:86px}.collectionRarityToolbar{padding:6px;gap:4px}}

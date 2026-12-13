@@ -1,0 +1,384 @@
+{
+  "items": [
+    {
+      "id": "pass-back-legacy",
+      "type": "back",
+      "value": "legacy",
+      "title": "JOKER’S LEGACY",
+      "desc": "KARMA PASS · išskirtinė kortų nugarėlė",
+      "rarity": "Legendary",
+      "icon": "🂠"
+    },
+    {
+      "id": "pass-table-legacy",
+      "type": "table",
+      "value": "legacy",
+      "title": "ROYAL COURT",
+      "desc": "KARMA PASS · sezoninis stalas",
+      "rarity": "Epic",
+      "icon": "▦"
+    },
+    {
+      "id": "pass-frame-legacy",
+      "type": "frame",
+      "value": "legacy",
+      "title": "GOLDEN LAUREL",
+      "desc": "KARMA PASS · sezoninis rėmelis",
+      "rarity": "Epic",
+      "icon": "◇"
+    }
+  ],
+  "rows": [
+    {
+      "level": 1,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 2,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 3,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 4,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 5,
+      "free": {
+        "type": "credits",
+        "value": 1
+      },
+      "premium": {
+        "type": "avatar",
+        "value": "A09"
+      }
+    },
+    {
+      "level": 6,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 7,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 8,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 9,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 10,
+      "free": {
+        "type": "skin",
+        "value": "pass-frame-legacy"
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 11,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 12,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 13,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 14,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 15,
+      "free": {
+        "type": "credits",
+        "value": 1
+      },
+      "premium": {
+        "type": "skin",
+        "value": "pass-back-legacy"
+      }
+    },
+    {
+      "level": 16,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 17,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 18,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 19,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 20,
+      "free": {
+        "type": "skin",
+        "value": "pass-table-legacy"
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 21,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 22,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 23,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 24,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 25,
+      "free": {
+        "type": "credits",
+        "value": 1
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 26,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 27,
+      "free": {
+        "type": "bank",
+        "value": 1000
+      },
+      "premium": {
+        "type": "credits",
+        "value": 2
+      }
+    },
+    {
+      "level": 28,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1000
+      }
+    },
+    {
+      "level": 29,
+      "free": {
+        "type": "bank",
+        "value": 500
+      },
+      "premium": {
+        "type": "bank",
+        "value": 1500
+      }
+    },
+    {
+      "level": 30,
+      "free": {
+        "type": "title",
+        "value": "pass-legacy"
+      },
+      "premium": {
+        "type": "title",
+        "value": "pass-royal"
+      }
+    }
+  ],
+  "titles": {
+    "pass-legacy": {
+      "title": "LEGACY KEEPER",
+      "level": 1,
+      "desc": "KARMA PASS · 30 etapas"
+    },
+    "pass-royal": {
+      "title": "ROYAL JOKER",
+      "level": 1,
+      "desc": "Premium PASS · 30 etapas"
+    }
+  },
+  "avatar": {
+    "emoji": "A09",
+    "slug": "legacy-joker",
+    "name": "Royal Joker",
+    "level": 1
+  },
+  "step": 100,
+  "duration": 30,
+  "epoch": 1797033600000
+}

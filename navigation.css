@@ -1,0 +1,99 @@
+/* KARMA 1.0.29.1 — menu navigation, never shown on the game board. */
+.app{--karma-nav-height:calc(65px + env(safe-area-inset-bottom,0px))}
+#karmaBottomNav[hidden]{display:none!important}
+#karmaBottomNav{position:absolute;z-index:11;bottom:0;left:0;right:0;height:var(--karma-nav-height);padding:4px 7px calc(5px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px;background:linear-gradient(180deg,#172e3c,#0a1a28);border-top:1px solid #c9a77255;box-shadow:0 -8px 22px #0005;color:#b8c6ce;touch-action:manipulation}
+#karmaBottomNav button{min-width:0;border:0;background:transparent;color:inherit;border-radius:12px;padding:3px 1px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(9px,2.7vw,11px);font-weight:750;line-height:1.05;white-space:nowrap;position:relative}
+#karmaBottomNav svg{width:22px;height:22px;display:block;flex:none;stroke-width:1.8}
+#karmaBottomNav button[aria-current="page"]{color:#f4d49b;background:#d6b77d12}
+#karmaBottomNav button[aria-current="page"]:after{content:'';position:absolute;bottom:0;width:19px;height:2px;border-radius:5px;background:#dcb879}
+#karmaBottomNav .navPlayIcon{display:grid;place-items:center;background:linear-gradient(145deg,#ffe6b1,#c69c61);color:#142332;width:33px;height:30px;border-radius:10px;box-shadow:0 3px 8px #0005}
+#karmaBottomNav .navPlayIcon svg{width:20px;height:20px;fill:currentColor;stroke-width:1.5}
+#karmaBottomNav button[data-destination="play"]{color:#f4d49b;gap:3px}
+#karmaBottomNav button:focus-visible{outline:2px solid #f0cd89;outline-offset:-2px}
+#karmaBottomNav button:active{background:#d6b77d26}
+.app.karmaNavVisible #menu,.app.karmaNavVisible #onlineHub{bottom:var(--karma-nav-height)}
+.app.karmaNavVisible #modal.profileModal.visible{bottom:var(--karma-nav-height);padding:10px 12px}
+.app.karmaNavVisible #modal.profileModal.visible .dialog{max-height:100% !important}
+/* Shop remains wired to the original action; the duplicate home row is replaced by the tab. */
+#menu #karmaShop{display:none!important}
+#menu .karmaMenuContent{overflow-y:auto!important;touch-action:pan-y!important}
+#menu .karmaHero{min-height:180px!important;flex-shrink:0!important}
+@media(max-height:700px){#menu .karmaHero{min-height:150px!important}#menu .karmaHeroArt{transform:scale(.88);transform-origin:bottom center}}
+@media(max-height:610px){#menu .karmaHero{min-height:145px!important}#menu .karmaHeroArt{transform:scale(.76)}}
+
+/* Center the two full-width quick-play routes and keep the first pair equal. */
+#modal:has(#quickFree) #modalBtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#modal:has(#quickFree) #modalBtns .action{width:100%;min-width:0;margin:0!important;white-space:normal}
+#modal:has(#quickFree) #modalBtns .karmaPlayWide{grid-column:1/-1;justify-self:center;width:100%!important;max-width:100%;margin:0!important}
+#modal:has(#quickFree) #modalBtns .karmaChoiceCancel{grid-column:1/-1}
+.karmaRewardsHub{margin:8px 0 18px}.karmaRewardsHub .krLaunch,.walletChoiceOptions .krLaunch{margin:8px 0;width:100%}
+.walletChoiceBalance{text-align:center;background:#102733;border:1px solid #bc9e6555;border-radius:13px;padding:13px;margin:6px 0 10px;display:grid;gap:4px}
+.walletChoiceBalance small{color:#b6ccd3;font-size:12px}.walletChoiceBalance strong{font-size:26px;color:#edcf96}.walletChoiceOptions{padding-bottom:8px}
+#modal.collectionShopModal .collectionTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#modal.collectionShopModal .collectionTabs .profileTab{grid-column:auto;min-width:0;width:100%;height:auto;min-height:36px;padding:5px 3px;text-align:center;line-height:1.15;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box}
+/* DUO & EXPRESS mode selection: compact and independent of store navigation. */
+.modeChoices{display:grid;gap:8px;margin:0 0 8px}
+.modeChoice{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:12px;border:1px solid #536e7e;border-radius:13px;background:linear-gradient(135deg,#203f50,#142e3b);color:#e6edf2;min-height:64px}
+.modeChoice>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}.modeChoice b{font-size:14px;letter-spacing:.04em}.modeChoice small{font-size:11px;color:#b5c8d4}.modeChoice i{font-style:normal;color:#e3c48c;font-size:23px}
+.modeGlyph{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:10px;font-size:22px;border:1px solid #ffffff24}.duoGlyph{color:#8ed1ff;background:#234c69}.expressGlyph{color:#ffda8f;background:#59452c;font-size:32px}
+.modeIntro p,.modeNotice{color:#a7bdca;font-size:12px;line-height:1.55}.modeIntro>strong{display:block;color:#e3c48c;font-size:17px;margin-bottom:6px}.modeResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.modeResults>div{padding:10px;border:1px solid currentColor;border-radius:12px;display:grid;gap:5px;font-size:12px}.modeResults span{font-size:11px;color:#c4d2da}.teamBlue{color:#91d2ff}.teamRed{color:#ff9eaa}
+#game[data-variant="duo"] .opp.teamBlue .portrait{outline:2px solid #76bdff;outline-offset:1px}#game[data-variant="duo"] .opp.teamRed .portrait{outline:2px solid #e7838f;outline-offset:1px}#game[data-variant="duo"] .opp .teamTag{font-size:9px;line-height:1.1;white-space:nowrap;color:inherit}#game[data-variant="duo"] #gameStakeLabel{color:#91d2ff}
+/* 1.0.33.2: uniform quick-play and compact team table. */
+.classicGlyph{color:#f4d49b;background:#51432c}
+#modal .modeChoices{margin:8px 0 0}
+#modal .modeChoices .modeChoice{min-height:64px}
+#modal .modeChoices .modeChoice:disabled{opacity:.55}
+#modal .modeChoices + .tutorialLaunchBtn{width:100%;max-width:none;margin:12px 0 0}
+#modal:has(.modeChoices) #modalBtns{display:flex!important;justify-content:center}
+#modal:has(.modeChoices) #modalBtns .karmaChoiceCancel{width:100%;max-width:none}
+#modal #expressPlayers{margin-bottom:10px}
+#game[data-variant="duo"] .oppArea{padding:5px 9px 2px;gap:4px}
+#game[data-variant="duo"] .oppname{margin-top:3px;font-size:11px}
+#game[data-variant="duo"] .oppinfo{font-size:9px;white-space:nowrap;line-height:1.15}
+#game[data-variant="duo"] .oppCards{margin-top:3px;min-height:35px}
+#game[data-variant="duo"] .portrait{width:36px;height:36px;font-size:19px}
+#game[data-variant="duo"] .centerplay,#game[data-variant="express"] .centerplay{gap:4px;padding:4px 0;justify-content:center;overflow:visible}
+#game[data-variant="duo"] .tabletop,#game[data-variant="express"] .tabletop{flex-shrink:0}
+#game[data-variant="duo"] .centerplay .playing,#game[data-variant="express"] .centerplay .playing{width:54px;min-width:54px;height:76px}
+#game[data-variant="duo"] .pileCard,#game[data-variant="express"] .pileCard{width:60px;height:82px}
+#game[data-variant="duo"] .centerplay .playing .centerSuit,#game[data-variant="express"] .centerplay .playing .centerSuit{font-size:27px}
+#game[data-variant="duo"] .centerplay .playing .corner,#game[data-variant="express"] .centerplay .playing .corner{font-size:14px}
+#game[data-variant="duo"] .lastmove,#game[data-variant="express"] .lastmove{display:none}
+#game[data-variant="duo"] .status,#game[data-variant="express"] .status{padding:4px 10px;flex-shrink:0}
+#game[data-variant="duo"] .powerBar,#game[data-variant="express"] .powerBar{flex-shrink:0;min-height:26px;margin:0 auto}
+#game[data-variant="duo"] .powerBtn,#game[data-variant="express"] .powerBtn,#game[data-variant="duo"] .powerWallet,#game[data-variant="express"] .powerWallet{min-height:26px;padding:4px 7px}
+#game[data-variant="duo"] #deck,#game[data-variant="express"] #deck{position:relative;overflow:visible;flex-shrink:0}
+#game[data-variant="duo"] .myZone,#game[data-variant="express"] .myZone{padding-top:2px}
+#game[data-variant="duo"] .myZone .sectionlabel,#game[data-variant="express"] .myZone .sectionlabel{display:none}
+#game[data-variant="duo"] .myTable,#game[data-variant="express"] .myTable{margin-bottom:6px}
+@media(max-height:700px){#game[data-variant="duo"] .portrait{width:31px;height:31px;font-size:17px}#game[data-variant="duo"] .centerplay .playing,#game[data-variant="express"] .centerplay .playing{width:46px;min-width:46px;height:64px}#game[data-variant="duo"] .pileCard,#game[data-variant="express"] .pileCard{width:52px;height:70px}#game[data-variant="duo"] .centerplay,#game[data-variant="express"] .centerplay{gap:3px;padding:2px 0}#game[data-variant="duo"] .myZone .handHeading,#game[data-variant="express"] .myZone .handHeading{margin-top:2px}}
+
+/* v1.0.33.2: one setup screen, inline token entry. */
+#modal .quickSetup h3{font-size:12px;letter-spacing:.025em;color:#b5c8d4;margin:8px 0 4px;font-weight:750}
+#modal .quickSetup .modeChoices{margin:6px 0 0;gap:7px}
+#modal .quickSetup .modeChoice{min-height:60px;padding:9px 11px}
+#modal .quickSetup .modeGlyph{width:39px;height:39px}
+#modal .quickSetup .quickField{margin:5px 0 3px}
+#modal .quickSetup #expressPlayers{margin-bottom:3px}
+#modal .quickOnlineSection{border-top:1px solid #ffffff17;padding-top:5px;margin-top:8px}
+#modal .quickSetup .tutorialLaunchBtn{width:100%;max-width:none;margin:9px 0 2px}
+#modal #quickStake i{transition:transform .23s ease}
+#modal #quickStake[aria-expanded=true]{border-color:#d6b77d;background:linear-gradient(135deg,#354738,#203746)}
+#modal #quickStake[aria-expanded=true] i{transform:rotate(90deg)}
+.quickStakeReveal{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .26s ease,opacity .22s ease,visibility 0s linear .26s;margin-top:-7px}
+.quickStakeReveal.expanded{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .26s ease,opacity .22s ease,visibility 0s;margin-top:0}
+.quickStakeClip{min-height:0;overflow:hidden}
+.quickStakeInner{padding:9px 10px 11px;border:1px solid #d5b47655;background:#102633;border-radius:12px}
+#modal .quickStakeInner .stakeSummary{margin:3px 0 7px;padding:8px 9px}
+#modal .quickStakeInner .stakeSummary strong{font-size:16px}
+#modal .quickStakeInner p{font-size:11px;margin:6px 0;line-height:1.45}
+#modal .quickStakeInner .stakeOptions{margin:8px 0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:38px}
+#modal .quickStakeInner label.stakeCustom{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0;height:38px;padding:3px 9px;background:#172c39;border:1px solid #536f7c;border-radius:9px}
+#modal .quickStakeInner label.stakeCustom.selected{border-color:#e3c48c;background:#203846}
+#modal .quickStakeInner input.stakeCustomInput{font-size:16px;width:100%;min-width:0;padding:0;border:0;background:transparent;height:auto}
+#modal .quickStakeInner .stakePayouts td{padding:5px 3px}
+#modal .quickStakeInner .quickStakeStart{width:100%;max-width:none;margin:9px 0 0;min-height:40px}
+@media(prefers-reduced-motion:reduce){.quickStakeReveal,.quickStakeReveal.expanded,#modal #quickStake i{transition:none}}
+
+/* v1.0.35.2: footer-free home, compact clearance above navigation. */
+.app.karmaNavVisible #menu .karmaHomeBody{padding-bottom:clamp(5px,.8dvh,8px)!important}

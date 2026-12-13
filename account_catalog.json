@@ -1,0 +1,655 @@
+{
+  "avatars": {
+    "🃏": 1,
+    "🦊": 1,
+    "🌙": 1,
+    "⚡": 1,
+    "😎": 1,
+    "🐺": 3,
+    "🐉": 5,
+    "👑": 10,
+    "🔥": 15,
+    "💎": 20,
+    "🦁": 25,
+    "🏆": 30,
+    "♠": 1,
+    "♦": 1,
+    "♣": 5,
+    "♥": 10,
+    "A01": 1,
+    "A02": 1,
+    "A03": 3,
+    "A04": 5,
+    "A05": 12,
+    "A06": 18,
+    "A07": 25,
+    "A08": 40
+  },
+  "store": {
+    "back-ruby": {
+      "type": "back",
+      "value": "ruby",
+      "price": 3,
+      "title": "SCARLET RUBY",
+      "rarity": "Rare"
+    },
+    "back-jade": {
+      "type": "back",
+      "value": "jade",
+      "price": 4,
+      "title": "JADE EMPRESS",
+      "rarity": "Rare"
+    },
+    "back-obsidian": {
+      "type": "back",
+      "value": "obsidian",
+      "price": 5,
+      "title": "OBSIDIAN EYE",
+      "rarity": "Rare"
+    },
+    "table-forest": {
+      "type": "table",
+      "value": "forest",
+      "price": 3,
+      "title": "Miško stalas",
+      "rarity": "Rare"
+    },
+    "table-midnight": {
+      "type": "table",
+      "value": "midnight",
+      "price": 4,
+      "title": "Vidurnakčio stalas",
+      "rarity": "Rare"
+    },
+    "table-mahogany": {
+      "type": "table",
+      "value": "mahogany",
+      "price": 5,
+      "title": "Raudonmedžio stalas",
+      "rarity": "Rare"
+    },
+    "back-frost": {
+      "type": "back",
+      "value": "frost",
+      "price": 4,
+      "title": "FROST CROWN",
+      "rarity": "Rare"
+    },
+    "back-sunset": {
+      "type": "back",
+      "value": "sunset",
+      "price": 4,
+      "title": "GOLDEN HORIZON",
+      "rarity": "Rare"
+    },
+    "back-onyx": {
+      "type": "back",
+      "value": "onyx",
+      "price": 5,
+      "title": "BLACK MONOGRAM",
+      "rarity": "Epic"
+    },
+    "back-lavender": {
+      "type": "back",
+      "value": "lavender",
+      "price": 3,
+      "title": "VIOLET HALO",
+      "rarity": "Rare"
+    },
+    "back-ember": {
+      "type": "back",
+      "value": "ember",
+      "price": 6,
+      "title": "EMBER PHOENIX",
+      "rarity": "Epic"
+    },
+    "back-pearl": {
+      "type": "back",
+      "value": "pearl",
+      "price": 6,
+      "title": "PEARL MOON",
+      "rarity": "Epic"
+    },
+    "back-deepsea": {
+      "type": "back",
+      "value": "deepsea",
+      "price": 5,
+      "title": "ABYSSAL COMPASS",
+      "rarity": "Rare"
+    },
+    "back-sand": {
+      "type": "back",
+      "value": "sand",
+      "price": 4,
+      "title": "SANDS OF TIME",
+      "rarity": "Rare"
+    },
+    "table-ice": {
+      "type": "table",
+      "value": "ice",
+      "price": 4,
+      "title": "Ledo stalas",
+      "rarity": "Rare"
+    },
+    "table-volcanic": {
+      "type": "table",
+      "value": "volcanic",
+      "price": 5,
+      "title": "Ugnikalnio stalas",
+      "rarity": "Epic"
+    },
+    "table-royal": {
+      "type": "table",
+      "value": "royal",
+      "price": 5,
+      "title": "Royal Crest",
+      "rarity": "Epic"
+    },
+    "table-marble": {
+      "type": "table",
+      "value": "marble",
+      "price": 5,
+      "title": "Marmuro stalas",
+      "rarity": "Rare"
+    },
+    "table-lagoon": {
+      "type": "table",
+      "value": "lagoon",
+      "price": 4,
+      "title": "Lagūnos stalas",
+      "rarity": "Rare"
+    },
+    "table-graphite": {
+      "type": "table",
+      "value": "graphite",
+      "price": 6,
+      "title": "Grafito stalas",
+      "rarity": "Epic"
+    },
+    "table-copper": {
+      "type": "table",
+      "value": "copper",
+      "price": 5,
+      "title": "Vario stalas",
+      "rarity": "Rare"
+    },
+    "back-eclipse": {
+      "type": "back",
+      "value": "eclipse",
+      "price": 8,
+      "title": "BLACK ECLIPSE",
+      "rarity": "Legendary"
+    },
+    "back-nocturne": {
+      "type": "back",
+      "value": "nocturne",
+      "price": 7,
+      "title": "MIDNIGHT STARS",
+      "rarity": "Epic"
+    },
+    "back-serpent": {
+      "type": "back",
+      "value": "serpent",
+      "price": 8,
+      "title": "EMERALD VIPER",
+      "rarity": "Legendary"
+    },
+    "back-lotus": {
+      "type": "back",
+      "value": "lotus",
+      "price": 7,
+      "title": "GILDED LOTUS",
+      "rarity": "Epic"
+    },
+    "back-celestial": {
+      "type": "back",
+      "value": "celestial",
+      "price": 9,
+      "title": "ASTRAL ATLAS",
+      "rarity": "Legendary"
+    },
+    "back-sovereign": {
+      "type": "back",
+      "value": "sovereign",
+      "price": 10000,
+      "title": "SOVEREIGN",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "back-oracle": {
+      "type": "back",
+      "value": "oracle",
+      "price": 18000,
+      "title": "ORACLE",
+      "rarity": "Legendary",
+      "currency": "bank"
+    },
+    "back-tide": {
+      "type": "back",
+      "value": "tide",
+      "price": 5000,
+      "title": "TIDECREST",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "back-solaris": {
+      "type": "back",
+      "value": "solaris",
+      "price": 30000,
+      "title": "SOLARIS",
+      "rarity": "Mythic",
+      "currency": "bank"
+    },
+    "table-velvet": {
+      "type": "table",
+      "value": "velvet",
+      "price": 5000,
+      "title": "VELVET",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "table-imperial": {
+      "type": "table",
+      "value": "imperial",
+      "price": 10000,
+      "title": "IMPERIAL",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "frame-filigree": {
+      "type": "frame",
+      "value": "filigree",
+      "price": 10000,
+      "title": "FILIGREE",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "frame-prism": {
+      "type": "frame",
+      "value": "prism",
+      "price": 18000,
+      "title": "PRISM",
+      "rarity": "Legendary",
+      "currency": "bank"
+    },
+    "back-obsidian-rose": {
+      "type": "back",
+      "value": "obsidian-rose",
+      "price": 10000,
+      "title": "OBSIDIAN ROSE",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "back-imperial-sun": {
+      "type": "back",
+      "value": "imperial-sun",
+      "price": 18000,
+      "title": "IMPERIAL SUN",
+      "rarity": "Legendary",
+      "currency": "bank"
+    },
+    "back-jade-dragon": {
+      "type": "back",
+      "value": "jade-dragon",
+      "price": 30000,
+      "title": "JADE DRAGON",
+      "rarity": "Mythic",
+      "currency": "bank"
+    },
+    "table-linen": {
+      "type": "table",
+      "value": "linen",
+      "price": 2400,
+      "title": "MIDNIGHT LINEN",
+      "rarity": "Common",
+      "currency": "bank"
+    },
+    "back-linen": {
+      "type": "back",
+      "value": "linen",
+      "price": 1800,
+      "title": "MIDNIGHT LINEN",
+      "rarity": "Common",
+      "currency": "bank"
+    },
+    "table-cobalt": {
+      "type": "table",
+      "value": "cobalt",
+      "price": 5500,
+      "title": "COBALT VAULT",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "back-cobalt": {
+      "type": "back",
+      "value": "cobalt",
+      "price": 4200,
+      "title": "COBALT VAULT",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "table-crimson-empire": {
+      "type": "table",
+      "value": "crimson-empire",
+      "price": 11500,
+      "title": "CRIMSON EMPIRE",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "back-crimson-empire": {
+      "type": "back",
+      "value": "crimson-empire",
+      "price": 9000,
+      "title": "CRIMSON EMPIRE",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "table-emerald-dynasty": {
+      "type": "table",
+      "value": "emerald-dynasty",
+      "price": 12500,
+      "title": "EMERALD DYNASTY",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "back-emerald-dynasty": {
+      "type": "back",
+      "value": "emerald-dynasty",
+      "price": 9500,
+      "title": "EMERALD DYNASTY",
+      "rarity": "Epic",
+      "currency": "bank"
+    },
+    "table-frozen-kingdom": {
+      "type": "table",
+      "value": "frozen-kingdom",
+      "price": 6500,
+      "title": "FROZEN KINGDOM",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "back-frozen-kingdom": {
+      "type": "back",
+      "value": "frozen-kingdom",
+      "price": 5000,
+      "title": "FROZEN KINGDOM",
+      "rarity": "Rare",
+      "currency": "bank"
+    },
+    "table-royal-obsidian": {
+      "type": "table",
+      "value": "royal-obsidian",
+      "price": 23000,
+      "title": "ROYAL OBSIDIAN",
+      "rarity": "Legendary",
+      "currency": "bank"
+    },
+    "back-royal-obsidian": {
+      "type": "back",
+      "value": "royal-obsidian",
+      "price": 18000,
+      "title": "ROYAL OBSIDIAN",
+      "rarity": "Legendary",
+      "currency": "bank"
+    },
+    "table-astral-universe": {
+      "type": "table",
+      "value": "astral-universe",
+      "price": 38000,
+      "title": "ASTRAL UNIVERSE",
+      "rarity": "Mythic",
+      "currency": "bank"
+    },
+    "back-astral-universe": {
+      "type": "back",
+      "value": "astral-universe",
+      "price": 30000,
+      "title": "ASTRAL UNIVERSE",
+      "rarity": "Mythic",
+      "currency": "bank"
+    },
+    "table-jester-regalia": {
+      "type": "table",
+      "value": "jester-regalia",
+      "price": 42000,
+      "title": "JESTER REGALIA",
+      "rarity": "Mythic",
+      "currency": "bank"
+    },
+    "back-jester-regalia": {
+      "type": "back",
+      "value": "jester-regalia",
+      "price": 34000,
+      "title": "JESTER REGALIA",
+      "rarity": "Mythic",
+      "currency": "bank"
+    }
+  },
+  "rewards": {
+    "frame-bronze": {
+      "type": "frame",
+      "value": "bronze",
+      "level": 5
+    },
+    "frame-gold": {
+      "type": "frame",
+      "value": "gold",
+      "level": 30
+    },
+    "frame-legend": {
+      "type": "frame",
+      "value": "legend",
+      "level": 50
+    },
+    "frame-copper": {
+      "type": "frame",
+      "value": "copper",
+      "level": 3
+    },
+    "frame-silver": {
+      "type": "frame",
+      "value": "silver",
+      "level": 10
+    },
+    "frame-ocean": {
+      "type": "frame",
+      "value": "ocean",
+      "level": 15
+    },
+    "frame-emerald": {
+      "type": "frame",
+      "value": "emerald",
+      "level": 20
+    },
+    "frame-ruby": {
+      "type": "frame",
+      "value": "ruby",
+      "level": 25
+    },
+    "frame-amethyst": {
+      "type": "frame",
+      "value": "amethyst",
+      "level": 35
+    },
+    "frame-ice": {
+      "type": "frame",
+      "value": "ice",
+      "level": 40
+    },
+    "frame-flame": {
+      "type": "frame",
+      "value": "flame",
+      "level": 45
+    },
+    "frame-celestial": {
+      "type": "frame",
+      "value": "celestial",
+      "level": 60
+    },
+    "frame-eternal": {
+      "type": "frame",
+      "value": "eternal",
+      "level": 75
+    },
+    "frame-karma": {
+      "type": "frame",
+      "value": "karma",
+      "level": 100
+    },
+    "back-royal-reward": {
+      "type": "back",
+      "value": "royal",
+      "level": 12
+    },
+    "table-dawn-reward": {
+      "type": "table",
+      "value": "dawn",
+      "level": 18
+    },
+    "back-aurora-reward": {
+      "type": "back",
+      "value": "aurora",
+      "level": 38
+    },
+    "table-solar-reward": {
+      "type": "table",
+      "value": "solar",
+      "level": 55
+    }
+  },
+  "offer_ids": [
+    "back-sovereign",
+    "back-oracle",
+    "back-tide",
+    "back-solaris",
+    "table-velvet",
+    "table-imperial",
+    "frame-filigree",
+    "frame-prism"
+  ],
+  "titles": {
+    "none": {
+      "title": "—",
+      "level": 1
+    },
+    "joker": {
+      "title": "THE JOKER",
+      "level": 1,
+      "achievement": "first"
+    },
+    "tactician": {
+      "title": "TACTICIAN",
+      "level": 10
+    },
+    "unbroken": {
+      "title": "UNBROKEN",
+      "level": 1,
+      "achievement": "streak-five"
+    },
+    "master": {
+      "title": "CARD MASTER",
+      "level": 1,
+      "achievement": "champ"
+    },
+    "legend": {
+      "title": "KARMA LEGEND",
+      "level": 50
+    },
+    "season-gold": {
+      "title": "SEASON GOLD",
+      "level": 1
+    },
+    "pass-legacy": {
+      "title": "LEGACY KEEPER",
+      "level": 1,
+      "desc": "KARMA PASS · 30 etapas"
+    },
+    "pass-royal": {
+      "title": "ROYAL JOKER",
+      "level": 1,
+      "desc": "Premium PASS · 30 etapas"
+    }
+  },
+  "case_items": {
+    "case-back-moonlit-vault": {
+      "id": "case-back-moonlit-vault",
+      "type": "back",
+      "value": "moonlit-vault",
+      "title": "MOONLIT VAULT",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Rare",
+      "case": "classic",
+      "icon": "🂠"
+    },
+    "case-table-moonlit-vault": {
+      "id": "case-table-moonlit-vault",
+      "type": "table",
+      "value": "moonlit-vault",
+      "title": "MOONLIT VAULT",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Rare",
+      "case": "classic",
+      "icon": "▦"
+    },
+    "case-back-violet-court": {
+      "id": "case-back-violet-court",
+      "type": "back",
+      "value": "violet-court",
+      "title": "VIOLET COURT",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Epic",
+      "case": "royal",
+      "icon": "🂠"
+    },
+    "case-table-violet-court": {
+      "id": "case-table-violet-court",
+      "type": "table",
+      "value": "violet-court",
+      "title": "VIOLET COURT",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Epic",
+      "case": "royal",
+      "icon": "▦"
+    },
+    "case-back-gilded-eclipse": {
+      "id": "case-back-gilded-eclipse",
+      "type": "back",
+      "value": "gilded-eclipse",
+      "title": "GILDED ECLIPSE",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Legendary",
+      "case": "legendary",
+      "icon": "🂠"
+    },
+    "case-table-gilded-eclipse": {
+      "id": "case-table-gilded-eclipse",
+      "type": "table",
+      "value": "gilded-eclipse",
+      "title": "GILDED ECLIPSE",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Legendary",
+      "case": "legendary",
+      "icon": "▦"
+    },
+    "case-back-infernal-jester": {
+      "id": "case-back-infernal-jester",
+      "type": "back",
+      "value": "infernal-jester",
+      "title": "INFERNAL JESTER",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Mythic",
+      "case": "joker",
+      "icon": "🂠"
+    },
+    "case-table-infernal-jester": {
+      "id": "case-table-infernal-jester",
+      "type": "table",
+      "value": "infernal-jester",
+      "title": "INFERNAL JESTER",
+      "desc": "KARMA CASES · išskirtinis daiktas",
+      "rarity": "Mythic",
+      "case": "joker",
+      "icon": "▦"
+    }
+  }
+}

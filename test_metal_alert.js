@@ -1,0 +1,8 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+let sounds=[],events={},ctx;
+class Audio{constructor(){ctx=this;this.state='running';this.currentTime=1;this.destination={};this.sampleRate=48000;}createBuffer(ch,n,sr){const data=new Float32Array(n);return{sampleRate:sr,getChannelData(){return data}}}createBufferSource(){return{buffer:null,connect(){},disconnect(){},start(at){sounds.push({data:this.buffer.getChannelData(0),rate:this.buffer.sampleRate,at})},stop(){this.onended?.()}}}createGain(){return{gain:{},connect(){},disconnect(){}}}}
+const env={atob,window:{AudioContext:Audio},document:{hidden:false,addEventListener(e,fn){events[e]=fn},querySelectorAll(){return[]},getElementById(){return null}},navigator:{},localStorage:{getItem(){return null},setItem(){}}};
+vm.runInNewContext(fs.readFileSync('public/experience.js','utf8'),env);const x=env.window.KarmaExperience;events.pointerdown();
+const wav=fs.readFileSync('test_reports/metal_alert_reference.wav');let offset=12,pcm;while(offset+8<=wav.length){let name=wav.toString('ascii',offset,offset+4),size=wav.readUInt32LE(offset+4);if(name==='data'){pcm=wav.subarray(offset+8,offset+8+size);break;}offset+=8+size+(size%2);}assert(pcm);
+x.play('deal');x.play('timeWarning',true);let hit=sounds.at(-1);assert.equal(hit.rate,44100);assert.equal(hit.data.length,pcm.length/2);for(let i=0;i<hit.data.length;i++)assert.equal(hit.data[i],pcm.readInt16LE(i*2)/32768);console.log('PASS Exact selected PCM, original sample rate at 48 kHz device context');
+assert.equal(hit.at,ctx.currentTime);console.log('PASS Warning not delayed behind deal');x.set({sound:false});let n=sounds.length;x.play('timeWarning',true);assert.equal(sounds.length,n);console.log('PASS Mute respected');console.log('ALL PASSED 3');

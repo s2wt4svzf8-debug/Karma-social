@@ -1,0 +1,12 @@
+/* Back and close remain independently accessible, without adding a new row. */
+#modal .karmaDialogHeader,.kaHeader,.skinPreviewHeader,.publicRoomsDialogHead{gap:9px}
+#modal .karmaHeaderBack,.karmaNativeBack{flex:0 0 auto;display:grid;place-items:center;box-sizing:border-box;width:35px;height:35px;padding:0;border:1px solid #7d929c;border-radius:50%;background:#29404d;color:#f5f5f3;box-shadow:0 2px 7px #00131b44;font:400 29px/1 system-ui;touch-action:manipulation;cursor:pointer}
+.karmaNativeBack span,#modal .karmaHeaderBack span{transform:translateY(-2px)}
+.karmaNativeBack:active{transform:scale(.94);background:#3a5360}
+/* Native dialog autofocus must not paint a gold ring around Back. Keep a subtle neutral keyboard focus indicator. */
+#modal .karmaHeaderBack:focus-visible,.karmaNativeBack:focus-visible{outline:1px solid #8298a4;outline-offset:1px}
+.karmaNativeBack:disabled{opacity:.45;cursor:default}
+.kaHeader>div,.kaHeader>h2,.skinPreviewHeader>h2,.publicRoomsDialogHead>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.kaHeader .kaClose,.publicRoomsDialogHead .publicRoomsClose{flex-shrink:0}
+.kaHeader .karmaNativeBack{width:38px;height:38px;border-radius:10px;background:#132b39;border-color:#49616d}
+@media(max-width:370px){.kaPanel .kaHeader{gap:7px}.kaHeader h2{font-size:21px}.kaHeader .karmaNativeBack,.kaHeader .kaClose{width:33px;height:33px}.kaHeader .kaEyebrow{letter-spacing:.1em}}

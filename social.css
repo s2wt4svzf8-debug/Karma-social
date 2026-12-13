@@ -1,0 +1,84 @@
+.ksTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.ksTabs button{min-height:40px;padding:8px;font-size:12px}.ksTabs button[aria-pressed=true]{background:linear-gradient(#ebd3a3,#ba9359);color:#142631}.ksContent{display:grid;gap:8px}.ksContent h3{margin:8px 0 2px;color:#e6c997;font-size:14px}.ksRow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px;background:#193442;border:1px solid #405867;border-radius:12px}.ksInfo{flex:1 1 125px;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.ksInfo strong{font-size:15px;color:#f0ddba}.ksInfo small,.ksRow>small{font-size:11px;color:#afc5ce}.ksInfo .ksOnline{color:#7edeb5}.ksRow button{min-height:38px;font-size:12px;padding:7px 10px}.ksEmpty{padding:10px 0}.ksRank{color:#e6c997}.ksToolbar{display:flex;gap:8px;align-items:center}.ksToolbar button{flex:1}.ksReactionBtn{position:absolute;right:10px;top:64px;z-index:5;min-height:34px;padding:5px 9px;border:1px solid #69818b;border-radius:10px;background:#173847;color:#f5dcac;font:inherit;font-size:16px}.ksReactionBtn[hidden],#ksInviteFriends[hidden]{display:none!important}.ksReactionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ksReactionGrid button{font-size:20px}.ksReactionGrid button:first-child{grid-column:span 2;font-size:15px}
+
+/* KARMA 1.0.30.6 – compact reactions for local and online games */
+#game .handHeading,#onlineGame .handHeading{position:relative}
+.handHeading .ksReactionBtn{position:static;display:inline-grid;place-items:center;min-height:29px;height:29px;width:33px;padding:3px;margin-left:auto;flex:0 0 33px;border:1px solid #7b9ba7;border-radius:9px;background:#1d3c48;color:#e9d6ad;z-index:auto}
+.handHeading .ksReactionBtn:active{background:#36515c;transform:scale(.94)}
+#ksReactionDialog{width:min(360px,calc(100% - 24px));margin:auto auto max(18px,env(safe-area-inset-bottom));border-color:#b39968}
+#ksReactionDialog::backdrop{background:#030b1455;backdrop-filter:none}
+#ksReactionDialog .kaPanel{padding:14px;gap:12px}
+#ksReactionDialog .ksReactionGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#ksReactionDialog .ksReactionGrid button{min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;font-size:13px;border:1px solid #526b76;background:linear-gradient(145deg,#24414e,#142d3b);border-radius:11px}
+#ksReactionDialog .ksReactionGrid button:first-child{grid-column:auto}
+#ksReactionDialog .ksReactionGrid button:nth-child(n+5){grid-column:auto;min-height:52px}
+#ksReactionDialog .ksReactionGrid button small{font-size:9px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;color:#dce7eb}
+.ksEmojiIcon{font-size:26px;line-height:1.1}
+#ksMute[hidden]{display:none!important}
+.ksEmojiBubble{position:absolute;z-index:12;right:4px;bottom:calc(100% + 5px);display:flex;align-items:center;gap:7px;max-width:95%;padding:7px 12px;border:1px solid #d5b77b;border-radius:18px;background:#102633f5;color:#f5dcad;box-shadow:0 4px 16px #0007;pointer-events:none;animation:ksEmojiPop 2.2s ease both}
+.ksBubbleIcon{font-size:34px;line-height:1.1}.ksBubbleLabel,.ksEmojiBubble small{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+@keyframes ksEmojiPop{0%{opacity:0;transform:translateY(7px) scale(.8)}12%,85%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.ksEmojiBubble{animation:none}}
+
+
+/* KARMA 1.0.30.6 – custom reaction tokens always available during play */
+#ksReactionDialog .ksReactionGrid button.ksReactionChoice{min-height:60px;padding:6px 5px;border-radius:13px;border:1px solid #5d7682;background:linear-gradient(145deg,#203948,#112633);box-shadow:inset 0 1px 0 #ffffff10}
+#ksReactionDialog .ksReactionGrid button.ksReactionChoice small{font-size:9px;font-weight:700;color:#e8eef1;letter-spacing:.15px}
+.ksReactionToken{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:999px;font:800 13px/1.1 Inter,Arial,sans-serif;letter-spacing:.6px;color:#fff;text-shadow:0 1px 1px #0006;border:1px solid #ffffff20;box-shadow:inset 0 1px 0 #ffffff22,0 4px 10px #00000030}
+.ksEmojiIcon.ksReactionToken{min-width:42px;height:42px;font-size:12px}
+.ksReaction-gg{background:linear-gradient(135deg,#2f7e9f,#4eb5c8)}
+.ksReaction-luck{background:linear-gradient(135deg,#2d7c54,#58b978)}
+.ksReaction-move{background:linear-gradient(135deg,#7e5b22,#d7a54a)}
+.ksReaction-thanks{background:linear-gradient(135deg,#80613b,#d49a73)}
+.ksReaction-wow{background:linear-gradient(135deg,#5848a6,#8d7bdf)}
+.ksReaction-laugh{background:linear-gradient(135deg,#b35a34,#ef9a5a)}
+.ksReaction-nice{background:linear-gradient(135deg,#236f7c,#37b1bc)}
+.ksReaction-oops{background:linear-gradient(135deg,#6b566c,#a586aa)}
+.ksReaction-think{background:linear-gradient(135deg,#505762,#89919b)}
+.ksReaction-fire{background:linear-gradient(135deg,#8d2c24,#ea6a3a)}
+.ksEmojiBubble{gap:10px;padding:8px 12px;align-items:center}
+.ksBubbleIcon.ksReactionToken{min-width:44px;height:44px;font-size:12px}
+.ksBubbleText{display:grid;gap:1px}
+.ksBubbleLabel{font-size:12px;font-weight:800;color:#f3dfb1}
+.ksEmojiBubble small{font-size:10px;color:#c2d0d7;font-weight:700}
+
+/* 1.0.30.6 — illustrated signature emotes, 5 columns, no caption clutter */
+#game.motionBusy .myZone #ksLocalReactionOpen,#onlineGame.motionBusy .myZone #ksReactionOpen{pointer-events:auto!important}
+.handHeading .ksReactionBtn:not([hidden]){pointer-events:auto!important;padding:1px;overflow:visible}
+.ksTriggerArt{width:26px;height:26px;object-fit:contain;display:block;pointer-events:none}
+#ksReactionDialog{width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:20px;background:#102633;margin:auto auto max(12px,env(safe-area-inset-bottom))}
+#ksReactionDialog .kaPanel{padding:10px 12px 12px;gap:8px}
+#ksReactionDialog .kaHeader{padding:2px 0 5px}
+#ksReactionDialog .ksReactionGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice{display:grid;place-items:center;min-height:0;min-width:0;width:100%;height:auto;aspect-ratio:1;grid-column:auto;padding:2px;border:1px solid transparent;border-radius:10px;background:transparent;box-shadow:none;touch-action:manipulation}
+#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice:active,#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice:focus-visible{background:#28414a;border-color:#caa970;outline:0;transform:scale(.94)}
+.ksEmoteArt{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+#ksReactionStatus{margin:0;color:#e5c48e;font-size:12px;text-align:center}
+#ksReactionStatus:empty{display:none}
+.ksEmojiBubble{padding:4px 8px;gap:5px;border-radius:15px;max-width:90%;background:#102633e8;align-items:center;bottom:calc(100% + 5px)}
+.ksEmojiBubble .ksBubbleIcon{width:78px;height:78px;flex:0 0 78px}
+.ksBubbleText{max-width:140px}
+#ksMute:not([hidden]){min-height:34px;font-size:12px}
+@media(max-height:500px){#ksReactionDialog{margin:auto;max-height:94dvh}#ksReactionDialog .ksReactionGrid{gap:2px}#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice{max-height:48px;aspect-ratio:auto;height:48px}}
+
+
+/* 1.0.30.6 — compact reaction menu + smaller sent emotes */
+#ksReactionDialog{width:min(336px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto auto max(10px,env(safe-area-inset-bottom))}
+#ksReactionDialog .kaPanel{padding:8px 10px 10px;gap:6px}
+#ksReactionDialog .kaHeader{padding:0 0 2px}
+#ksReactionDialog .kaHeader h2{font-size:18px}
+#ksReactionDialog .kaClose{width:42px;height:42px}
+#ksReactionDialog .ksReactionGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice{border-radius:9px;padding:1px;aspect-ratio:1;min-height:0}
+#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice:active,#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice:focus-visible{transform:scale(.95)}
+#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice .ksEmoteArt{width:100%;height:100%}
+#ksReactionStatus{font-size:11px}
+#ksMute{min-height:34px;font-size:11px;padding:6px 10px}
+.ksEmojiBubble{right:2px;bottom:calc(100% + 2px);padding:2px 4px;border-radius:14px;max-width:72px;background:#0e2230eb;box-shadow:0 3px 10px #0006}
+.ksEmojiBubble .ksBubbleIcon{width:54px;height:54px;flex:0 0 54px}
+@media(max-height:760px){#ksReactionDialog{width:min(324px,calc(100% - 28px))}#ksReactionDialog .kaHeader h2{font-size:17px}}
+@media(max-height:500px){#ksReactionDialog .ksReactionGrid .kaBtn.ksReactionChoice{height:44px;max-height:44px}}
+
+/* 1.0.30.6 — extra clearance above hand controls; same artwork size. */
+.ksEmojiBubble{bottom:calc(100% + 13px)}
+.ksEmojiBubble:has(.ksBubbleText){max-width:min(160px,85%)}
+.ksBubbleText{min-width:0;overflow-wrap:anywhere}

@@ -1,0 +1,12 @@
+/* Fixed bottom tray, never horizontally scrolls. */
+#game .myHand.karmaFanHand,#onlineGame .myHand.karmaFanHand{display:block;position:relative;padding:0;height:var(--fan-tray,125px);min-height:0;isolation:isolate;overflow:hidden;overflow:clip;touch-action:none;overscroll-behavior:none;}
+#game .myHand.karmaFanHand>.playing,#onlineGame .myHand.karmaFanHand>.playing,#game .myHand.karmaFanHand>.playing+.playing,#onlineGame .myHand.karmaFanHand>.playing+.playing{position:absolute;left:var(--fan-left);top:var(--fan-top);width:var(--fan-width);height:var(--fan-height);min-width:0;min-height:0;margin:0;padding:var(--fan-pad);transform:rotate(var(--fan-rotation,0deg));transform-origin:50% 85%;z-index:var(--fan-z,1);border-radius:7px;box-shadow:-2px 3px 7px #0007;touch-action:none;}
+#game .myHand.karmaFanHand>.playing.selected,#onlineGame .myHand.karmaFanHand>.playing.selected{transform:translateY(calc(-1 * var(--fan-lift))) rotate(var(--fan-rotation,0deg));outline:2px solid #edce88;}
+#game .myHand.karmaFanHand>.playing .corner,#onlineGame .myHand.karmaFanHand>.playing .corner{font-size:var(--fan-corner);letter-spacing:-.06em;}
+#game .myHand.karmaFanHand>.playing .centerSuit,#onlineGame .myHand.karmaFanHand>.playing .centerSuit{font-size:var(--fan-suit);}
+#game .myHand.karmaFanHand>.playing .lowcorner,#onlineGame .myHand.karmaFanHand>.playing .lowcorner{font-size:var(--fan-low);}
+#game .myHand.karmaFanCompact>.playing .lowcorner,#onlineGame .myHand.karmaFanCompact>.playing .lowcorner{visibility:hidden;}
+#game .myHand.karmaFanStacked>.playing .corner,#onlineGame .myHand.karmaFanStacked>.playing .corner{display:flex;flex-direction:column;align-items:flex-start;line-height:1;letter-spacing:-.09em;}
+#game .myHand.karmaFanHand>.tip,#onlineGame .myHand.karmaFanHand>.tip{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 12px;}
+.karmaDealing .myHand,.karmaDealing .myTable,.karmaDealing .powerBar,.karmaDealing .btnrow{pointer-events:none;}
+.karmaDealLayer{z-index:19;pointer-events:none}.karmaDealCard{box-shadow:0 5px 12px #0007;}

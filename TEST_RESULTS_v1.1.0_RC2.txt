@@ -1,0 +1,31 @@
+KARMA v1.1.0 RC2 — 2026-12-13
+23/23 executed server and Node test suites; 436 explicit PASS checks.
+test_accounts.py: 35 PASS
+test_admin.py: 13 PASS
+test_audio_recovery.js: 11 PASS
+test_cache.js: 12 PASS
+test_card_experience_server.py: 5 PASS
+test_collection.py: 18 PASS
+test_competitive.py: 25 PASS
+test_experience.js: 24 PASS
+test_karma.py: 51 PASS
+test_metal_alert.js: 3 PASS
+test_pass.py: 22 PASS
+test_peek_online.py: 4 PASS
+test_rc2_integration.py: 18 PASS
+test_reconnect.js: 8 PASS
+test_redeem.py: 30 PASS
+test_reward_ads.js: 6 PASS
+test_rewards.py: 30 PASS
+test_room_lifecycle.py: 11 PASS
+test_seasons.py: 15 PASS
+test_social.py: 37 PASS
+test_sound_events.py: 11 PASS
+test_sound_sequence.js: 27 PASS
+test_stability.py: 20 PASS
+
+HTTP/WebSocket and SQLite tests use isolated local test accounts and fixtures.
+175 packaged frontend files were verified via HTTP byte-for-byte; 173 cache references resolve.
+3003 prize pools tested for exact token conservation.
+The full browser/phone test is NOT verified: Chromium navigation to local HTTP was blocked (ERR_BLOCKED_BY_ADMINISTRATOR). Historical browser suites may require updates to match the changed UI. Render production deployment was not performed.
+New variants remain guest-only. Real payments and reward ads are disabled.

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Karma – The Card Game",
+  "short_name": "Karma",
+  "description": "Karma – The Card Game. Žaisk kortomis prieš kompiuterį arba su draugais internetu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1622",
+  "theme_color": "#0b1622",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
