@@ -1,12 +1,7 @@
-"""Fetch the public CA from the official Supabase Studio certificate URL."""
-import ssl,urllib.request
+"""Verify the user-supplied public Supabase root certificate, offline."""
+import hashlib,ssl
 from pathlib import Path
-url="https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt"
-with urllib.request.urlopen(url,timeout=20,context=ssl.create_default_context()) as r:
-    if r.geturl()!=url:raise RuntimeError("Unexpected CA download redirect")
-    data=r.read(16384)
-pem=data.decode("ascii").strip()
-assert pem.count("-----BEGIN CERTIFICATE-----")==1 and pem.endswith("-----END CERTIFICATE-----")
-ssl.PEM_cert_to_DER_cert(pem)
-Path(__file__).with_name("prod-ca-2021.crt").write_text(pem+"\n")
-print("Official Supabase root certificate installed",flush=True)
+p=Path(__file__).with_name("prod-ca-2021.crt")
+der=ssl.PEM_cert_to_DER_cert(p.read_text())
+assert hashlib.sha256(der).hexdigest()=="807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa"
+print("Uploaded Supabase CA fingerprint verified",flush=True)

@@ -50,6 +50,7 @@ class PostgresDB:
             raise ValueError("Cloud database requires certificate-verified TLS")
         c = self.psycopg.connect(self.dsn, autocommit=True, connect_timeout=8,
                                  application_name="karma-online", prepare_threshold=None)
+        if not self.local_test: print("KARMA CLOUD TLS CONNECTION ESTABLISHED",flush=True)
         try:
             c.execute(sql.SQL("SET search_path TO {}, pg_catalog").format(sql.Identifier(self.schema)))
             c.execute("SET statement_timeout = '8000ms'")
@@ -62,11 +63,13 @@ class PostgresDB:
                     granted = c.execute("SELECT has_table_privilege(%s, %s)", (self.schema+"."+t, privilege)).fetchone()[0]
                     if not granted:
                         raise RuntimeError("Missing runtime permission: "+t+" "+privilege)
+            if not self.local_test: print("KARMA CLOUD SCHEMA AND GRANTS VERIFIED",flush=True)
             # A second server must not refund reservations owned by the first.
             # Production updates require a drained/stopped old instance first.
             lock_id = int.from_bytes(hashlib.sha256(("karma-single-writer:"+self.schema).encode()).digest()[:8], "big", signed=True)
             if not c.execute("SELECT pg_try_advisory_lock(%s)", (lock_id,)).fetchone()[0]:
                 raise RuntimeError("Another KARMA server already holds this database")
+            if not self.local_test: print("KARMA CLOUD SINGLE WRITER VERIFIED",flush=True)
             self.conn = c
         except BaseException:
             c.close()
@@ -84,7 +87,8 @@ class PostgresDB:
     def _map(self, exc):
         if isinstance(exc, self.psycopg.IntegrityError):
             return sqlite3.IntegrityError("Database constraint rejected operation")
-        return sqlite3.OperationalError("Cloud database operation failed")
+        code=getattr(exc,"sqlstate",None)
+        return sqlite3.OperationalError("Cloud database operation failed (SQLSTATE "+str(code)+")")
 
     def execute(self, query, params=()):
         if re.match(r"^\s*CREATE\s+(?:TABLE|INDEX)\s+IF\s+NOT\s+EXISTS\b", query, re.I):
