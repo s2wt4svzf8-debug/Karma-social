@@ -50,6 +50,9 @@ async def run():
                 assert response.status==200
                 html=await response.text()
                 assert 'id="kaAdminPanel"' not in html and 'id="kaOwnerSetup"' not in html
+                assert '<meta name="google-adsense-account" content="ca-pub-4055430116277748">' in html.split("</head>",1)[0]
+                assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html
+                print("PASS AdSense ownership metadata without automatic ad scripts")
             async with y.get(base+"/owner-panel.html") as response:
                 assert response.status==404
             print("PASS private owner markup only in authenticated owner response; public page has no admin controls")
