@@ -1,0 +1,8 @@
+# KARMA 1.3.0 RC1
+
+Security candidate, not deployed to production. Preserves existing PostgreSQL schema and account IDs. Adds authenticated password change, revocation of other sessions and per-account login throttling. Existing HTTP and WebSocket identity checks remain authoritative. No real player data is used in CI.
+
+## OAuth setup still required
+Google: create a Web OAuth client in Google Auth Platform; configure consent screen and allowed audience. Apple: configure App ID, Services ID and signing credentials in Apple Developer. Both providers use https://tfqmqbvvekukkzebsmwz.supabase.co/auth/v1/callback as provider redirect URI. In Supabase Auth URL configuration allow https://karma-online.onrender.com/api/accounts/oauth/callback; set Site URL to https://karma-online.onrender.com. Enter provider secrets in Supabase directly, never GitHub or browser. Render requires KARMA_SUPABASE_URL, KARMA_SUPABASE_ANON_KEY (publishable/anon only), KARMA_PUBLIC_URL and KARMA_OAUTH_PROVIDERS set only to verified enabled providers. Existing OAuth flow uses PKCE. Social accounts are separate by provider identity; safe existing-account linking requires a separate authenticated flow and must be tested before launch. Do not automatically merge by email.
+
+Email verification/recovery require a configured transactional mail provider and a secure existing-account migration design. Account deletion, full anti-cheat audit, production password rotation and backup/restore test remain release gates. Do not assume a schema backup exists. Never use a previously disclosed database password for public launch.

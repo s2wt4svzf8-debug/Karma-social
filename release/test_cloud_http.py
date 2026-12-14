@@ -63,6 +63,23 @@ async def run():
             social.init(a.RANK_DB,a.ROOMS,a.RANK_QUEUE);competitive.init(a.RANK_DB);seasons.init(a.RANK_DB);rewards.init(a.RANK_DB,a.ROOMS,a.RANK_QUEUE)
             p=(await req(z,"me"))["account"]
             assert p["id"]==u1["id"] and p["wallet"]==dict(bank=26000,credits=13) and p["profile"]["xp"]==70 and loot["id"] in p["profile"]["purchasedSkins"]
+            # Verify real password changes retain the same owner/account and revoke other cookies.
+            await req(y,"password-change",{"current_password":"WrongPassword123!","new_password":"NewPassword123456!"},401)
+            await req(x,"password-change",{"current_password":creds[0]["password"],"new_password":"NewPassword123456!"})
+            assert (await req(z,"me"))["account"] is None
+            assert (await req(x,"me"))["account"]["wallet"]==dict(bank=26000,credits=13)
+            await req(z,"login",creds[0],401)
+            changed={**creds[0],"password":"NewPassword123456!"}
+            assert (await req(z,"login",changed))["account"]["id"]==u1["id"]
+            await req(x,"logout-others")
+            assert (await req(z,"me"))["account"] is None
+            assert (await req(x,"me"))["account"]["id"]==u1["id"]
+            assert (await req(y,"me"))["account"]["id"]==u2["id"]
+            await req(z,"password-change",{"current_password":"NewPassword123456!","new_password":"AnotherPassword123!"},401)
+            for _ in range(8):
+                await req(z,"login",{"email":"unregistered@example.invalid","password":"WrongPassword123!"},401)
+            await req(z,"login",{"email":"unregistered@example.invalid","password":"WrongPassword123!"},429)
+            print("PASS password change, session isolation, owner balance preservation, revoked cookies, account login rate limit")
             async with z.get(base+"/health") as response:
                 h=await response.json();assert response.status==200 and h["storage"]=="postgresql"
             print("PASS restricted PostgreSQL runtime: two accounts, session isolation, admin rewards, real online room and authoritative settlement, reopen persistence")
