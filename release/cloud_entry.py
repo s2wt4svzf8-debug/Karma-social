@@ -27,7 +27,11 @@ def verify():
 
 ready=False
 try:ready=verify()
-except Exception as e:print("KARMA CLOUD CHECK FAILED:",type(e).__name__,flush=True)
+except Exception as e:
+    msg=str(e).lower()
+    categories={"certificate":("certificate","sslrootcert","ssl error","sslmode"),"authentication":("password authentication","authentication failed","invalid password","sasl"),"pooler identity":("tenant or user not found","tenant not found","user not found"),"network":("timeout","timed out","could not translate host","network is unreachable","connection refused"),"permission":("permission denied","missing runtime permission","row-level security"),"schema":("schema incomplete","does not exist")}
+    matched=[k for k,terms in categories.items() if any(t in msg for t in terms)]
+    print("KARMA CLOUD CHECK FAILED:",type(e).__name__,"category:",",".join(matched) or "unknown","sqlstate:",getattr(e,"sqlstate",None),flush=True)
 async def health(request):
     return web.json_response({"ok":ready,"storage":"postgresql" if ready else "unverified","mode":"setup","registration":False},status=200 if ready else 503)
 async def index(request):
