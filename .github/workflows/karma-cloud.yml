@@ -1,7 +1,7 @@
 name: KARMA cloud verification
 on:
   push:
-    branches: [karma-v120-cloud, karma-v130-security, karma-v131-accounts, karma-v132-stability, karma-v133-email, karma-adsense-verification]
+    branches: [karma-v120-cloud, karma-v130-security, karma-v131-accounts, karma-v132-stability, karma-v133-email, karma-adsense-verification, karma-v140-readiness]
   workflow_dispatch:
 permissions:
   contents: read

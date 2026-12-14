@@ -53,6 +53,18 @@ async def run():
                 assert '<meta name="google-adsense-account" content="ca-pub-4055430116277748">' in html.split("</head>",1)[0]
                 assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html
                 print("PASS AdSense ownership metadata without automatic ad scripts")
+                assert 'href="/privacy"' in html and 'href="/about"' in html
+            async with z.get(base+"/ads.txt") as response:
+                assert response.status==200 and response.content_type=="text/plain"
+                assert (await response.text())=="google.com, pub-4055430116277748, DIRECT, f08c47fec0942fa0\n"
+            for path in ("about","rules","privacy","terms","support","privacy-settings","robots.txt","sitemap.xml","information.css"):
+                async with z.get(base+"/"+path) as response:
+                    assert response.status==200,(path,response.status)
+                    body=await response.text()
+                    assert body and 'kaAdminPanel' not in body and 'adsbygoogle.js' not in body
+                    if path in ("about","rules","privacy","terms","support","privacy-settings"):
+                        assert 'lang="en"' in body and 'lang="lt"' in body and 'href="/"' in body
+            print("PASS public information routes, exact ads.txt, no live advertising or owner controls")
             async with y.get(base+"/owner-panel.html") as response:
                 assert response.status==404
             print("PASS private owner markup only in authenticated owner response; public page has no admin controls")
