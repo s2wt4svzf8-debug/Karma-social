@@ -72,6 +72,25 @@ async def run():
                 await wa.send_json(dict(op="start"))
                 p1=await read_type(wa,"state");p2=await read_type(wb,"state")
                 assert p1["phase"]==p2["phase"]=="playing" and p1["rules"]["variant"]=="express" and p1["matchId"]==p2["matchId"]
+                # No hidden cards for the other seat; network boundary rejects missing/stale IDs and forged moves.
+                assert "hand" not in p1["players"][1] and "hand" not in p2["players"][0]
+                room=a.ROOMS[ss["code"]]
+                room["introUntil"]=0
+                turn=room["turn"]
+                actor,other=(wa,wb) if turn==0 else (wb,wa)
+                before=room["moves"]
+                await actor.send_json(dict(op="move",kind="take"))
+                await read_type(actor,"error")
+                await actor.send_json(dict(op="move",kind="play",zone="hand",ids=["FAKE"],matchId=room["matchId"],expectedMoves=before))
+                await read_type(actor,"error")
+                await other.send_json(dict(op="move",kind="take",matchId=room["matchId"],expectedMoves=before))
+                await read_type(other,"error")
+                await actor.send_json(dict(op="move",kind="take",matchId=room["matchId"],expectedMoves=before+1))
+                await read_type(actor,"error")
+                await actor.send_json(dict(op="peek",kind="one",target=1-turn,matchId=room["matchId"]))
+                await read_type(actor,"error")
+                assert room["moves"]==before
+                print("PASS network anti-cheat: hidden hands, mandatory match and move IDs, forged card, wrong turn, missing peek request ID")
                 # Controlled settlement fixture, not a played match; verify real server persistence.
                 room=a.ROOMS[ss["code"]];room["phase"]="finished";room["order"]=[0,1]
                 await a.broadcast(room)
@@ -105,6 +124,23 @@ async def run():
                 await req(z,"login",{"email":"unregistered@example.invalid","password":"WrongPassword123!"},401)
             await req(z,"login",{"email":"unregistered@example.invalid","password":"WrongPassword123!"},429)
             print("PASS password change, session isolation, owner balance preservation, revoked cookies, account login rate limit")
+            async def reward(c,data,status=200):
+                async with c.post(base+"/api/rewards",json=data) as r:
+                    assert r.status==status,(data,r.status,await r.text());return await r.json()
+            state=await reward(y,{"op":"state","compact":True})
+            assert "account" not in state and not state["state"]["claimed"]
+            await reward(y,{"op":"daily"})
+            await reward(y,{"op":"daily"},400)
+            token=(await reward(y,{"op":"start","kind":"bank"}))["token"]
+            await reward(x,{"op":"finish","token":token},400)
+            await reward(y,{"op":"finish","token":token},400)
+            # Controlled fixture advances the server-owned ad timestamp without waiting.
+            with a.RANK_DB:
+                a.RANK_DB.execute("UPDATE karma_ad_attempts SET created=created-10 WHERE token=?",(token,))
+            await reward(y,{"op":"finish","token":token})
+            await reward(y,{"op":"finish","token":token},400)
+            assert (await req(y,"me"))["account"]["wallet"]==dict(bank=26000,credits=10)
+            print("PASS compact reward state, duplicate daily, cross-account token, early and replayed ad claim")
             async with z.get(base+"/health") as response:
                 h=await response.json();assert response.status==200 and h["storage"]=="postgresql"
             print("PASS restricted PostgreSQL runtime: two accounts, session isolation, admin rewards, real online room and authoritative settlement, reopen persistence")
