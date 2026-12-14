@@ -27,3 +27,6 @@ CREATE INDEX IF NOT EXISTS karma_ad_attempts_user ON karma_ad_attempts(user_id,e
 CREATE TABLE IF NOT EXISTS karma_codes(code TEXT PRIMARY KEY, owner TEXT UNIQUE, reward TEXT, expires BIGINT, max_uses INTEGER);
 CREATE TABLE IF NOT EXISTS karma_code_uses(code TEXT NOT NULL,uid TEXT NOT NULL,PRIMARY KEY(code,uid));
 CREATE TABLE IF NOT EXISTS karma_owner(slot INTEGER PRIMARY KEY CHECK(slot=1),user_id TEXT NOT NULL UNIQUE);
+
+CREATE TABLE IF NOT EXISTS karma_email_verified(user_id TEXT PRIMARY KEY,email TEXT NOT NULL,verified_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS karma_email_tokens(digest TEXT PRIMARY KEY,user_id TEXT NOT NULL,email TEXT NOT NULL,purpose TEXT NOT NULL CHECK(purpose IN ('verify','reset')),created BIGINT NOT NULL,expires BIGINT NOT NULL,UNIQUE(user_id,purpose));

@@ -11,5 +11,6 @@ python release/prepare_security.py
 python release/prepare_accounts.py
 python release/private_owner.py
 python release/prepare_stability.py
+python release/prepare_email.py
 PYTHONPATH=. python release/test_cloud_dialect.py
 python -m compileall -q app.py karma_db.py accounts.py

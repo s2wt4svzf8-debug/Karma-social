@@ -141,6 +141,33 @@ async def run():
             await reward(y,{"op":"finish","token":token},400)
             assert (await req(y,"me"))["account"]["wallet"]==dict(bank=26000,credits=10)
             print("PASS compact reward state, duplicate daily, cross-account token, early and replayed ad claim")
+            import account_mail as mail
+            mail.enabled=lambda:True
+            sent=[]
+            async def fake_send(email,kind,token):sent.append((email,kind,token))
+            mail.send_mail=fake_send
+            async def mailreq(c,op,data,status=200):
+                async with c.post(base+"/api/accounts/email/"+op,json=data) as r:
+                    assert r.status==status,(op,r.status,await r.text());return await r.json()
+            # Verify unlinked account; raw token is not stored; other account cannot verify it.
+            await mailreq(y,"request",{"purpose":"verify"})
+            token=sent[-1][2]
+            assert a.RANK_DB.execute("SELECT digest FROM karma_email_tokens WHERE user_id=?",(u2["id"],)).fetchone()[0]==ac.digest(token)
+            await mailreq(x,"confirm",{"purpose":"verify","token":token},401)
+            await mailreq(y,"confirm",{"purpose":"verify","token":token})
+            await mailreq(y,"confirm",{"purpose":"verify","token":token},400)
+            assert mail.verified(u2["id"],creds[1]["email"])
+            await mailreq(z,"request",{"purpose":"reset","email":"unknown@example.invalid"})
+            assert len(sent)==1
+            await mailreq(z,"request",{"purpose":"reset","email":creds[1]["email"]})
+            token=sent[-1][2]
+            await mailreq(z,"confirm",{"purpose":"reset","token":token,"password":"RecoveredPassword123!"})
+            assert (await req(y,"me"))["account"] is None
+            await mailreq(z,"confirm",{"purpose":"reset","token":token,"password":"AnotherPassword123!"},400)
+            await req(y,"login",creds[1],401)
+            recovered=(await req(y,"login",{**creds[1],"password":"RecoveredPassword123!"}))["account"]
+            assert recovered["id"]==u2["id"] and recovered["wallet"]==dict(bank=26000,credits=10)
+            print("PASS email verification/recovery with mocked delivery, hashed token, wrong account, replay, revoked session, preserved wallet")
             async with z.get(base+"/health") as response:
                 h=await response.json();assert response.status==200 and h["storage"]=="postgresql"
             print("PASS restricted PostgreSQL runtime: two accounts, session isolation, admin rewards, real online room and authoritative settlement, reopen persistence")
@@ -156,7 +183,7 @@ with connect(dsn,autocommit=True) as db:
         db.execute(sql.SQL("GRANT USAGE ON SCHEMA {} TO {}").format(sql.Identifier(schema),sql.Identifier(role)))
         db.execute(sql.SQL("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA {} TO {}").format(sql.Identifier(schema),sql.Identifier(role)))
         db.execute(sql.SQL("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA {} TO {}").format(sql.Identifier(schema),sql.Identifier(role)))
-        for table in sorted(karma_db.TABLES):
+        for table in sorted(karma_db.TABLES|{"karma_email_tokens","karma_email_verified"}):
             ident=sql.Identifier(schema,table)
             db.execute(sql.SQL("ALTER TABLE {} ENABLE ROW LEVEL SECURITY").format(ident))
             db.execute(sql.SQL("CREATE POLICY runtime_access ON {} FOR ALL TO {} USING (true) WITH CHECK (true)").format(ident,sql.Identifier(role)))
