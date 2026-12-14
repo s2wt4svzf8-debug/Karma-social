@@ -33,3 +33,5 @@ jobs:
           python-version: '3.13'
       - run: sh release/build-cloud.sh
       - run: PYTHONPATH=. python release/test_cloud_postgres.py
+
+      - run: PYTHONPATH=. python release/test_cloud_http.py
