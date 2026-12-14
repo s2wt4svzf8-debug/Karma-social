@@ -18,6 +18,14 @@ def enabled():
             and bool(os.getenv("KARMA_MAIL_FROM"))
             and ac.PUBLIC_URL.startswith("https://"))
 
+def recipient_allowed(uid,email):
+    # The Resend sandbox sender cannot deliver to arbitrary players.
+    # Restrict test mode to the existing owner or an explicitly configured test address.
+    if "onboarding@resend.dev" not in os.getenv("KARMA_MAIL_FROM","").lower():
+        return True
+    test_email=os.getenv("KARMA_MAIL_TEST_EMAIL","").strip().lower()
+    return bool(ac.is_admin(uid) or (test_email and email and email.lower()==test_email))
+
 def verified(uid,email):
     return bool(uid and email and ac.DB.execute(
         "SELECT 1 FROM karma_email_verified WHERE user_id=? AND email=?",(uid,email)).fetchone())
@@ -25,7 +33,7 @@ def verified(uid,email):
 def config(uid):
     if not enabled():return None
     row=ac.DB.execute("SELECT email,password,external_id FROM karma_users WHERE id=?",(uid,)).fetchone() if uid else None
-    return dict(available=True,canVerify=bool(row and row[0] and row[1] and not verified(uid,row[0])),
+    return dict(available=True,canVerify=bool(row and row[0] and row[1] and recipient_allowed(uid,row[0]) and not verified(uid,row[0])),
                 verified=bool(row and verified(uid,row[0])))
 
 async def send_mail(email,kind,token):
@@ -80,7 +88,7 @@ async def request_link(request):
             uid,email,_,external=row
             allowed=(kind=="verify" and not verified(uid,email)) or (
                 kind=="reset" and verified(uid,email) and not external)
-            if allowed:
+            if allowed and recipient_allowed(uid,email):
                 token=issue(uid,email,kind)
                 if token:
                     try:
@@ -108,6 +116,7 @@ async def confirm(request):
         row=lookup()
         if not row:return ac.fail("Invalid or expired link.")
         uid,email,stored,external=row
+        if not recipient_allowed(uid,email):return ac.fail("Invalid or expired link.")
         if kind=="verify":
             if ac.identity(request)!=uid:return ac.fail("Sign in to the correct KARMA account first.",401)
             with ac.DB:

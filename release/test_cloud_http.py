@@ -143,6 +143,11 @@ async def run():
             print("PASS compact reward state, duplicate daily, cross-account token, early and replayed ad claim")
             import account_mail as mail
             mail.enabled=lambda:True
+            os.environ["KARMA_MAIL_FROM"]="KARMA <onboarding@resend.dev>"
+            assert mail.recipient_allowed(u1["id"],creds[0]["email"])
+            assert not mail.recipient_allowed(u2["id"],creds[1]["email"])
+            os.environ["KARMA_MAIL_TEST_EMAIL"]=creds[1]["email"]
+            assert mail.recipient_allowed(u2["id"],creds[1]["email"])
             sent=[]
             async def fake_send(email,kind,token):sent.append((email,kind,token))
             mail.send_mail=fake_send
