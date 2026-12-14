@@ -65,27 +65,30 @@ for name in ("robots.txt","sitemap.xml","information.css"):
 '''
 s=s.replace(anchor,anchor+"\n"+addition,1)
 p.write_text(s)
-# Compact real anchor links on the public homepage, not on the active game table.
-p=P/"index.html";s=p.read_text()
-anchor='  <div class="karmaHomeBody">'
+# Keep the homepage clean; legal documents remain public, linked from Settings.
+p=P/"game.js";s=p.read_text()
+anchor='Nustatymai taikomi naujam žaidimui. Taikoma žaidžiant prieš kompiuterinius varžovus.</p>`'
 assert s.count(anchor)==1
-# Place the link row below the existing home actions, before the screen ends.
-start=s.index(anchor);end=s.index('</div></section>',start)
-close=s.rfind('</div>',start,end)
-assert close!=-1
-s=s[:close]+'''<nav class="karmaLegalNav" aria-label="KARMA information" data-no-i18n>
-<a href="/about">Apie / About</a><a href="/rules">Rules</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Help</a>
-</nav>
-'''+s[close:]
+settings_links='''<section class="karmaInformationSettings" data-no-i18n aria-labelledby="karmaInformationTitle"><h3 id="karmaInformationTitle">${cxText("Informacija","Information","Информация")}</h3><nav aria-label="${cxText("Informacija apie KARMA","KARMA information","Информация о KARMA")}"><a href="/about"><span>${cxText("Apie KARMA","About KARMA","О KARMA")}</span><span aria-hidden="true">›</span></a><a href="/rules"><span>${cxText("Išsamios taisyklės","Full rules","Полные правила")}</span><span aria-hidden="true">›</span></a><a href="/privacy"><span>${cxText("Privatumo politika","Privacy policy","Конфиденциальность")}</span><span aria-hidden="true">›</span></a><a href="/terms"><span>${cxText("Naudojimosi sąlygos","Terms of use","Условия использования")}</span><span aria-hidden="true">›</span></a><a href="/support"><span>${cxText("Pagalba ir kontaktai","Help & contact","Помощь и контакты")}</span><span aria-hidden="true">›</span></a><a href="/privacy-settings"><span>${cxText("Slapukai ir privatumas","Cookies & privacy","Файлы cookie и приватность")}</span><span aria-hidden="true">›</span></a></nav></section>'''
+s=s.replace(anchor,anchor[:-1]+settings_links+"`",1)
+p.write_text(s)
+p=P/"index.html";s=p.read_text()
+assert 'id="menuRules"' in s and 'id="settings"' in s
+assert 'karmaLegalNav' not in s
 s=s.replace("</head>","""<style>
-#menu .karmaLegalNav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 11px;min-height:23px;margin:0;padding:1px 0 3px;flex-shrink:0}
-#menu .karmaLegalNav a{color:#b4c7d2;text-decoration:underline;text-underline-offset:2px;font-size:11px;line-height:1.45;padding:3px 1px}
-#menu .karmaLegalNav a:focus-visible{outline:2px solid #e3c48c}
-@media(max-height:700px){#menu .karmaMenuContent{overflow-y:auto!important;touch-action:pan-y!important}}
+#modal .karmaInformationSettings{margin:18px 0 4px;padding-top:12px;border-top:1px solid #45606b}
+#modal .karmaInformationSettings h3{margin:0 0 8px;font-size:13px;font-weight:800;color:#e3c48c}
+#modal .karmaInformationSettings nav{display:grid;grid-template-columns:1fr;gap:6px}
+#modal .karmaInformationSettings a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #45606b;border-radius:10px;background:#142b38;color:#edf4f7;font-size:13px;text-decoration:none}
+#modal .karmaInformationSettings a span:last-child{color:#e3c48c;font-size:19px}
+#modal .karmaInformationSettings a:focus-visible{outline:2px solid #e3c48c;outline-offset:2px}
 </style></head>""",1)
 p.write_text(s)
+for name in pages:
+    assert 'href="/'+name+'"' in settings_links
+    assert (P/("info-"+name+".html")).is_file()
 for filename in ("app.py","public/index.html","public/online.js","public/karma-config.js","public/sw.js"):
-    p=Path(filename);p.write_text(p.read_text().replace("1.3.3-rc1","1.4.0-rc1").replace("karma-v133-email-rc1","karma-v140-readiness-rc1"))
+    p=Path(filename);p.write_text(p.read_text().replace("1.3.3-rc1","1.4.1-rc1").replace("karma-v133-email-rc1","karma-v141-clean-menu-rc1"))
 assert (P/"ads.txt").read_text()==ads
 assert "ca-"+publisher in (P/"index.html").read_text()
-print("KARMA 1.4.0 readiness: ads.txt, robots, sitemap, public bilingual information pages; live advertising remains off",flush=True)
+print("KARMA 1.4.1 clean menu: settings information links, ads.txt, robots, sitemap, public bilingual information pages; live advertising remains off",flush=True)
