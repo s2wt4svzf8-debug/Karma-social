@@ -1,0 +1,15 @@
+/* Keep horizontal hand scrolling and normal button taps. */
+#hand button[data-zone],#onlineHand button[data-online-card]{touch-action:pan-x;cursor:grab;-webkit-touch-callout:none;}
+#myTable button[data-zone],#onlineOwnTable button[data-online-table]{touch-action:none;cursor:grab;-webkit-touch-callout:none;}
+.karmaDragGhost{position:fixed!important;z-index:9999!important;pointer-events:none!important;margin:0!important;transform:none!important;opacity:.94;box-shadow:0 12px 28px #0009!important;outline:2px solid #e8d29b!important;}
+.karmaDragSource{opacity:.42!important;}
+.centerplay.karmaDropReady .pileCard{outline:2px dashed #e8d29b;outline-offset:7px;box-shadow:0 0 25px #e8d29b50;border-radius:12px;}
+.centerplay.karmaDropReady .pileCard:after{content:"↓";position:absolute;top:-30px;left:40%;color:#e8d29b;font-weight:900;font-size:23px;}
+
+/* Lift outside the clipped hand tray without shifting original hit targets. */
+#game #hand button[data-zone],#onlineGame #onlineHand button[data-online-card]{touch-action:none;user-select:none;-webkit-user-select:none;}
+.karmaPeekSource{opacity:0!important;}
+.karmaPeekGhost{position:fixed!important;z-index:9998!important;pointer-events:none!important;margin:0!important;transform:translateY(calc(-1 * var(--peek-rise,20px))) scale(1.09)!important;transform-origin:50% 85%!important;opacity:1!important;animation:karmaPeekIn .12s cubic-bezier(.2,.8,.2,1) both;}
+.karmaPeekGhost::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 10px 19px #0008;}
+@keyframes karmaPeekIn{from{transform:translateY(0) scale(1)}to{transform:translateY(calc(-1 * var(--peek-rise,20px))) scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.karmaPeekGhost{animation:none;}}

@@ -1,0 +1,34 @@
+/* Fixed bottom tray, never horizontally scrolls. */
+#game .myHand.karmaFanHand,#onlineGame .myHand.karmaFanHand{display:block;position:relative;padding:0;height:var(--fan-tray,125px);min-height:0;isolation:isolate;overflow:hidden;overflow:clip;touch-action:none;overscroll-behavior:none;}
+#game .myHand.karmaFanHand>.playing,#onlineGame .myHand.karmaFanHand>.playing,#game .myHand.karmaFanHand>.playing+.playing,#onlineGame .myHand.karmaFanHand>.playing+.playing{position:absolute;left:var(--fan-left);top:var(--fan-top);width:var(--fan-width);height:var(--fan-height);min-width:0;min-height:0;margin:0;padding:var(--fan-pad);transform:rotate(var(--fan-rotation,0deg));transform-origin:50% 85%;z-index:var(--fan-z,1);border-radius:7px;box-shadow:-2px 3px 7px #0007;touch-action:none;}
+#game .myHand.karmaFanHand>.playing.selected,#onlineGame .myHand.karmaFanHand>.playing.selected{transform:translateY(calc(-1 * var(--fan-lift))) rotate(var(--fan-rotation,0deg));outline:2px solid #edce88;}
+#game .myHand.karmaFanHand>.playing .corner,#onlineGame .myHand.karmaFanHand>.playing .corner{font-size:var(--fan-corner);letter-spacing:-.06em;}
+#game .myHand.karmaFanHand>.playing .centerSuit,#onlineGame .myHand.karmaFanHand>.playing .centerSuit{font-size:var(--fan-suit);}
+#game .myHand.karmaFanHand>.playing .lowcorner,#onlineGame .myHand.karmaFanHand>.playing .lowcorner{font-size:var(--fan-low);}
+#game .myHand.karmaFanCompact>.playing .lowcorner,#onlineGame .myHand.karmaFanCompact>.playing .lowcorner{visibility:hidden;}
+#game .myHand.karmaFanStacked>.playing .corner,#onlineGame .myHand.karmaFanStacked>.playing .corner{display:flex;flex-direction:column;align-items:flex-start;line-height:1;letter-spacing:-.09em;}
+#game .myHand.karmaFanHand>.tip,#onlineGame .myHand.karmaFanHand>.tip{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 12px;}
+.karmaDealing .myHand,.karmaDealing .myTable,.karmaDealing .powerBar,.karmaDealing .btnrow{pointer-events:none;}
+.karmaDealLayer{z-index:19;pointer-events:none}.karmaDealCard{box-shadow:0 5px 12px #0007;}
+
+/* 1.1.1: straight rows, stable highlight and SHOWDOWN match summary */
+#game .myHand.karmaFanHand>.playing:not(.selected),#onlineGame .myHand.karmaFanHand>.playing:not(.selected){transform:rotate(var(--fan-rotation,0deg));}
+#game .myHand.karmaFanHand>.playing.selected,#onlineGame .myHand.karmaFanHand>.playing.selected{transform:translateY(calc(-1 * var(--fan-lift))) rotate(var(--fan-rotation,0deg));z-index:100;}
+#game .myHand.karmaFanHand>.playing.pickable:not(.selected),#onlineGame .myHand.karmaFanHand>.playing.pickable:not(.selected){outline:2px solid #8edab0;outline-offset:-1px;}
+#game .playing.chaosSpecial,#handOverlay .playing.chaosSpecial{box-shadow:inset 0 0 0 2px #a970e9,0 0 9px #a75df477;}
+#game .playing.chaosSpecial.pickable:not(.selected),#game .myHand.karmaFanHand>.playing.chaosSpecial.pickable:not(.selected),#handOverlay .playing.chaosSpecial.pickable:not(.selected){outline:2px solid #c38bff;outline-offset:-1px;box-shadow:inset 0 0 0 1px #e8caff,0 0 9px #b15dff99;}
+#game .playing.chaosSpecial.selected,#handOverlay .playing.chaosSpecial.selected{outline:2px solid #edce88;}
+#modal.showdownResultModal .dialog{background:radial-gradient(ellipse at 50% 0%,#8d6a3538,transparent 58%),linear-gradient(150deg,#1c3542,#102531);border-color:#d8b778;}
+.showdownResultV2 .resultV2Icon{font-size:44px;filter:drop-shadow(0 3px 12px #b9944d6b);}
+.showdownResultV2 .resultV2Title{letter-spacing:.025em;}
+.sdScore{background:radial-gradient(ellipse at 50% 100%,#98723c32,transparent 75%),#102936;border:1px solid #ba995f;border-radius:13px;padding:12px 10px;color:#f1d7a2;}
+.sdScore h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;}
+.sdScoreLine{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;}
+.sdScoreLine small{display:block;color:#b9c9cf;font-size:10px;}
+.sdScoreLine strong{display:block;font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums;}
+.sdRounds{display:flex;justify-content:center;gap:7px;margin:9px 0;}
+.sdRound{width:26px;height:26px;display:grid;place-items:center;border:1px solid #526873;border-radius:7px;color:#a6bbc4;font-weight:800;font-size:12px;}
+.sdRound.win{background:#234d3e;color:#a9e3b9;border-color:#76b592;}
+.sdRound.loss{background:#502e38;color:#efadb2;border-color:#b97480;}
+.sdRound.next{border-color:#ddbd82;color:#f1d7a2;}
+.sdStatus{font-size:12px;font-weight:750;}

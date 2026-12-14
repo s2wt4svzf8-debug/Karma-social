@@ -21,9 +21,7 @@ names='\''accounts.css accounts.js card-experience.css card-experience.js case-c
 for n in names: shutil.copyfile(root/n,public/n)
 host='\''https://karmav112rc1web.vercel.app/'\''
 def get(n):
- with urlopen(Request(host+n,headers={'\''User-Agent'\'':'\''Karma-release-build/1.1.2'\''}),timeout=30) as r:
-  data=r.read(1500000)
- return data.decode('\''utf-8'\'')
+ return (root/"release"/"frontend"/n).read_text()
 for n in ['\''gesture.js'\'','\''gesture.css'\'','\''card-experience.js'\'','\''card-experience.css'\'','\''index.html'\'','\''game.js'\'']:
  s=get(n)
  if n=='\''gesture.js'\'': assert '\''KARMA 1.1.2 RC1'\'' in s and s.rstrip().endswith('\''})();'\'')
