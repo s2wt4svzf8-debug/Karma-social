@@ -34,14 +34,25 @@ async def run():
             await req(y,"change",{"op":"case_admin_open","id":"royal"},403)
             await req(z,"change",{"op":"wallet","bank":999999},400)
             os.environ["KARMA_ADMIN_IDS"]=u2["id"]
-            assert not (await req(y,"me"))["admin"]
+            assert "admin" not in (await req(y,"me"))
             await req(y,"owner-setup",{"code":"test"},403)
             await req(y,"admin-grant",{"bank":1},403)
             with a.RANK_DB:
                 a.RANK_DB.execute("INSERT INTO karma_owner VALUES(1,?)",(u1["id"],))
             assert (await req(x,"me"))["admin"]
-            assert not (await req(y,"me"))["admin"]
-            assert not (await req(y,"me"))["ownerSetup"]
+            assert "admin" not in (await req(y,"me"))
+            assert "ownerSetup" not in (await req(y,"me"))
+            assert "privateActions" not in (await req(y,"me"))
+            assert "adminItems" not in (await req(y,"me"))
+            assert "privateActions" not in (await req(z,"me")) or (await req(z,"me"))["account"]["id"]==u1["id"]
+            assert 'id="kaAdminGrant"' in (await req(x,"me"))["privateActions"]
+            async with y.get(base+"/") as response:
+                assert response.status==200
+                html=await response.text()
+                assert 'id="kaAdminPanel"' not in html and 'id="kaOwnerSetup"' not in html
+            async with y.get(base+"/owner-panel.html") as response:
+                assert response.status==404
+            print("PASS private owner markup only in authenticated owner response; public page has no admin controls")
             external="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
             assert ac.link_google_identity(u1["id"],external)
             assert not ac.link_google_identity(u2["id"],external)
