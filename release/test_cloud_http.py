@@ -33,7 +33,21 @@ async def run():
             assert (await req(z,"login",creds[0]))["account"]["id"]==u1["id"]
             await req(y,"change",{"op":"case_admin_open","id":"royal"},403)
             await req(z,"change",{"op":"wallet","bank":999999},400)
-            os.environ["KARMA_ADMIN_IDS"]=u1["id"]
+            os.environ["KARMA_ADMIN_IDS"]=u2["id"]
+            assert not (await req(y,"me"))["admin"]
+            await req(y,"owner-setup",{"code":"test"},403)
+            await req(y,"admin-grant",{"bank":1},403)
+            with a.RANK_DB:
+                a.RANK_DB.execute("INSERT INTO karma_owner VALUES(1,?)",(u1["id"],))
+            assert (await req(x,"me"))["admin"]
+            assert not (await req(y,"me"))["admin"]
+            assert not (await req(y,"me"))["ownerSetup"]
+            external="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+            assert ac.link_google_identity(u1["id"],external)
+            assert not ac.link_google_identity(u2["id"],external)
+            assert ac.user(u1["id"])["method"]=="email" and ac.user(u1["id"])["linkedGoogle"]
+            assert ac.user(u1["id"])["wallet"]==dict(bank=25000,credits=10)
+            print("PASS exclusive owner, no owner activation, Google linking preserves ID and rejects conflict")
             got=(await req(x,"admin-grant",{"bank":1000,"credits":3}))["account"]
             assert got["wallet"]==dict(bank=26000,credits=13)
             loot=(await req(x,"change",{"op":"case_admin_open","id":"royal"}))["caseReward"]
