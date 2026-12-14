@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 unset KARMA_DATABASE_URL KARMA_STORAGE KARMA_REQUIRE_CLOUD KARMA_REQUIRE_RANKED_ACCOUNT KARMA_ALLOWED_ORIGINS KARMA_PUBLIC_URL KARMA_ADMIN_IDS KARMA_OWNER_SETUP_SHA256
 sh release/build-v118.sh
 python -m pip install 'psycopg[binary]==3.3.9'
+python release/fetch_supabase_ca.py
 python release/prepare_cloud.py
 PYTHONPATH=. python release/test_cloud_dialect.py
 python -m compileall -q app.py karma_db.py accounts.py

@@ -155,4 +155,12 @@ def connect_cloud():
     dsn = os.getenv("KARMA_DATABASE_URL", "").strip()
     if not dsn:
         raise RuntimeError("KARMA_DATABASE_URL is required in cloud mode")
+    from pathlib import Path
+    from psycopg.conninfo import conninfo_to_dict, make_conninfo
+    cfg=conninfo_to_dict(dsn)
+    if cfg.get("host","").endswith(".pooler.supabase.com") and cfg.get("sslrootcert")=="system":
+        cert=Path(__file__).resolve().parent/"release"/"prod-ca-2021.crt"
+        if not cert.is_file():
+            raise RuntimeError("Supabase root certificate is missing")
+        dsn=make_conninfo(dsn,sslrootcert=str(cert))
     return PostgresDB(dsn)
