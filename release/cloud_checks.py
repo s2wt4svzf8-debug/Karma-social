@@ -1,4 +1,4 @@
-"""Run the legacy 37 suites on an assembled 1.4.2 cloud build.
+"""Run the legacy 37 suites on an assembled 1.4.3 cloud build.
 
 Run python release/cloud_checks.py from a disposable checkout after build-cloud.sh.
 Keep the 1.1.8 build-time checks intact. Adapt only a temporary copy of their
@@ -35,8 +35,8 @@ def prepare(root):
          ("os.environ.pop('KARMA_ADMIN_IDS');await", "ac.DB.execute('DELETE FROM karma_owner');ac.DB.commit();await"))
     edit("rc2_integration.py", ("c.get(url+'/'+path)", "c.get(url+'/'+(path[5:-5] if path.startswith('info-') and path.endswith('.html') else path))"))
     for name in ("cache.js", "stability.py"):
-        edit(name, ("1.1.0-rc2", "1.4.2"))
-    edit("web_browser.py", ("karma-v110-rc2-", "karma-v142"))
+        edit(name, ("1.1.0-rc2", "1.4.3"))
+    edit("web_browser.py", ("karma-v110-rc2-", "karma-v143"))
 
     def ui(test, *pairs):
         edit(test + "_browser.py", *pairs)
