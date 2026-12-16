@@ -111,3 +111,101 @@ if shutil.which('node'):
     for path in (online,pub/'experience.js',pub/'sw.js'):
         subprocess.run(['node','--check',str(path)],check=True)
 print('1.4.4 synchronized hand transfers ready')
+
+# 1.4.5: send the reveal in the same private view as the pickup.
+app=Path('app.py')
+edit(app,'async def broadcast(room):','async def broadcast(room, reveal_seat=None, reveal_card=None):')
+edit(app,'            await send(p["ws"], public_view(room, i))','''            view = public_view(room, i)
+            if i == reveal_seat and reveal_card:
+                view["privateReveal"] = reveal_card
+            await send(p["ws"], view)''')
+edit(app,'''                        special_clock(room)
+                        await broadcast(room)
+                        if detail.get("private"):''','''                        special_clock(room)
+                        private = detail.get("private")
+                        if private and room["phase"] == "playing":
+                            # 1800 ms reveal + 500 ms for the last card to land.
+                            room["specialUntil"] = now() + 2.3
+                            room["endAt"] += 2.3
+                        await broadcast(room, i, private)
+                        # Compatibility for clients still running 1.4.4.
+                        if detail.get("private"):''')
+edit(app,'Specialios kortos efektas dar vyksta.', 'Palauk, kol baigsis kortų veiksmas.')
+s=online.read_text()
+a=s.index("    if (packet.type === 'private_card') {")
+b=s.index("  }\n  function play() {",a)
+edit(online,s[a:b],"    if (packet.type === 'private_card') return; // handled in state\n")
+edit(online,"  let arrival=null;", """  let arrival=null;
+  function clearPickup(t){
+    if(!t?.holding)return;
+    clearTimeout(t.timer);
+    t.holding=false;
+    if(t.face){
+      $('privateReveal').classList.remove('visible');
+      $('privateRevealCard').replaceChildren();
+    }
+  }
+  function showPickup(prev,packet,shot){
+    const t=arrival;
+    if(!t?.holding)return false;
+    if(t.timer!=null)return true;
+    if(t.face){
+      $('onlineHandOverlay').classList.remove('visible');
+      $('privateRevealCard').innerHTML=card(t.face);
+      void $('privateReveal').offsetWidth;
+      $('privateReveal').classList.add('visible');
+      window.KarmaExperience?.play('flip');
+    }
+    t.timer=setTimeout(()=>{
+      if(arrival!==t)return;
+      clearPickup(t);
+      if(!room || room.phase!=='playing' || t.key!==room.matchId+':'+room.moves ||
+         !$('onlineGame').classList.contains('on')){ resetArrival(); return; }
+      window.KarmaExperience?.play('pickup',!!t.face);
+      playView();
+      transferHands(prev,packet,shot);
+    },1800);
+    return true;
+  }""")
+edit(online,'    if(t)for(const a of t.animations)a.cancel();','    clearPickup(t);\n    if(t)for(const a of t.animations)a.cancel();')
+edit(online,'    arrival={key,before,incoming,counts,draw,animations:[],deck:prev.deckCount};',"""    const holding=!!special && !next.lastCards?.length && !!prev.pile?.length &&
+      !next.pile?.length && next.soundEvents?.includes('pickup');
+    const face=holding && prev.turn===next.you ?
+      incoming.find(c=>c.id===next.privateReveal?.id) : null;
+    arrival={key,before,incoming,counts,draw,animations:[],deck:prev.deckCount,
+             holding,face,prior:holding?prev.pile:null};""")
+edit(online,'    if(!t || t.started)return;', '    if(!t || t.started || t.holding)return;')
+edit(online,"if(!specialVisual && !arrival?.started)finishArrival(arrival)","if(!specialVisual && !arrival?.holding && !arrival?.started)finishArrival(arrival)")
+edit(online,"    const pile = room.pile || [];\n    $('onlinePile').classList", """    const pile = arrival?.holding ? arrival.prior : room.pile || [];
+    $('onlinePile').classList""")
+edit(online,"    $('onlinePile').disabled = !pile.length;", "    $('onlinePile').disabled = !!arrival?.holding || !pile.length;")
+edit(online,"    $('onlineStatusLabel').textContent = active", """    $('onlineStatusLabel').textContent = arrival?.holding ? 'ATVERČIAMA KORTA…' : active""")
+edit(online,"    $('onlineStep').textContent = `Ėjimas ${room.moves + 1}`;", """    $('onlineStep').textContent = `Ėjimas ${room.moves + (arrival?.holding ? 0 : 1)}`;
+    if(arrival?.holding)$('onlinePileLabel').textContent='Krūva · '+pile.length;""")
+edit(online,"        if(!(previous?.phase==='playing' && packet.moves===previous.moves+1 && showSpecial(previous,packet,shot)))", """        if(!showPickup(previous,packet,shot) &&
+           !(previous?.phase==='playing' && packet.moves===previous.moves+1 && showSpecial(previous,packet,shot)))""")
+edit(online,"      window.KarmaExperience?.online(previous, packet, restoring);", """      window.KarmaExperience?.online(previous, arrival?.holding ? {...packet,soundEvents:[]} : packet, restoring);""")
+edit(online,"      !(room.specialUntil && Date.now()-offset<room.specialUntil) &&","      !arrival && !(room.specialUntil && Date.now()-offset<room.specialUntil) &&")
+edit(online,"    if(specialVisual || (room.specialUntil", "    if(arrival?.holding || specialVisual || (room.specialUntil")
+edit(online,"    const shown=t.incoming.slice(-7);", """    const shown=t.face ? [...t.incoming.filter(c=>c.id!==t.face.id).slice(-6),t.face] : t.incoming.slice(-7);""")
+# An ordinary refill must not start until the final card in a group has landed.
+edit(online,'shot.sources.length?290:', 'shot.sources.length?290+22*(shot.sources.length-1):')
+edit(online,"      if(specialVisual && specialVisual!==packet.matchId+':'+packet.moves)clearSpecialVisual();","      if(specialVisual && (restoring || packet.phase!=='playing' || specialVisual!==packet.matchId+':'+packet.moves))clearSpecialVisual();")
+for path in (app,pub/'index.html',online,pub/'karma-config.js',pub/'sw.js'):
+    data=path.read_text()
+    path.write_text(data.replace('1.4.4','1.4.5').replace('karma-v144','karma-v145'))
+compile(app.read_text(),str(app),'exec')
+if shutil.which('node'):
+    subprocess.run(['node','--check',str(online)],check=True)
+print('1.4.5 private reveal and pickup sequence ready')
+edit(app,'''        room["specialUntil"]=now()+1.6
+        room["endAt"]+=1.6''','''        hold = 2.1 if cards[0]["r"]=="3" and "pickup" in room.get("soundEvents",[]) else 1.6
+        room["specialUntil"]=now()+hold
+        room["endAt"]+=hold''')
+edit(online,'    const left=Math.max(0,(packet.specialUntil||0)-(Date.now()-offset));',"""    const transfer=r==='3' && packet.soundEvents?.includes('pickup') ? 500 : 0;
+    const left=Math.max(0,(packet.specialUntil||0)-(Date.now()-offset)-transfer);""")
+edit(pub/'experience.js','(next.specialUntil-next.now)/1000',"(next.specialUntil-next.now-(cards[0]?.r==='3' && kinds.includes('pickup') ? 500 : 0))/1000")
+compile(app.read_text(),str(app),'exec')
+if shutil.which('node'):
+    for path in (online,pub/'experience.js'):
+        subprocess.run(['node','--check',str(path)],check=True)
