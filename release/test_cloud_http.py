@@ -53,7 +53,8 @@ async def run():
                 assert '<meta name="google-adsense-account" content="ca-pub-4055430116277748">' in html.split("</head>",1)[0]
                 assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' not in html
                 print("PASS AdSense ownership metadata without automatic ad scripts")
-                assert 'href="/privacy"' in html and 'href="/about"' in html
+                settings=Path('public/game.js').read_text()
+                assert 'href="/privacy"' in settings and 'href="/about"' in settings
             async with z.get(base+"/ads.txt") as response:
                 assert response.status==200 and response.content_type=="text/plain"
                 assert (await response.text())=="google.com, pub-4055430116277748, DIRECT, f08c47fec0942fa0\n"

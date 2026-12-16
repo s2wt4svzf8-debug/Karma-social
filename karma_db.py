@@ -28,6 +28,10 @@ def translate(sql, params=()):
         sql = sql.replace("%", "%%").replace("?", "%s")
     return sql
 
+class WriterBusy(RuntimeError):
+    """The previous runtime still owns the single-writer lease."""
+
+
 class PostgresDB:
     backend = "postgresql"
     def __init__(self, dsn, schema="karma", *, local_test=False):
@@ -58,17 +62,23 @@ class PostgresDB:
             names = {r[0] for r in c.execute("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname=%s", (self.schema,))}
             if not TABLES.issubset(names):
                 raise RuntimeError("Cloud schema incomplete: " + ", ".join(sorted(TABLES-names)))
-            for t in sorted(TABLES):
-                for privilege in ("SELECT", "INSERT", "UPDATE", "DELETE"):
-                    granted = c.execute("SELECT has_table_privilege(%s, %s)", (self.schema+"."+t, privilege)).fetchone()[0]
-                    if not granted:
-                        raise RuntimeError("Missing runtime permission: "+t+" "+privilege)
+            # Check every (table, permission) pair in one round trip, even on a cold pooler.
+            missing = c.execute(
+                """SELECT tbl, perm
+                   FROM unnest(%s::text[]) AS names(tbl)
+                   CROSS JOIN unnest(%s::text[]) AS permissions(perm)
+                   WHERE has_table_privilege(tbl, perm) IS NOT TRUE
+                   LIMIT 1""",
+                ([self.schema + "." + t for t in sorted(TABLES)], ["SELECT", "INSERT", "UPDATE", "DELETE"]),
+            ).fetchone()
+            if missing:
+                raise RuntimeError("Missing runtime permission: " + " ".join(missing))
             if not self.local_test: print("KARMA CLOUD SCHEMA AND GRANTS VERIFIED",flush=True)
             # A second server must not refund reservations owned by the first.
             # Production updates require a drained/stopped old instance first.
             lock_id = int.from_bytes(hashlib.sha256(("karma-single-writer:"+self.schema).encode()).digest()[:8], "big", signed=True)
             if not c.execute("SELECT pg_try_advisory_lock(%s)", (lock_id,)).fetchone()[0]:
-                raise RuntimeError("Another KARMA server already holds this database")
+                raise WriterBusy("Another KARMA server already holds this database")
             if not self.local_test: print("KARMA CLOUD SINGLE WRITER VERIFIED",flush=True)
             self.conn = c
         except BaseException:
