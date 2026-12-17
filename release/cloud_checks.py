@@ -1,4 +1,4 @@
-"""Run the legacy 37 suites on an assembled 1.4.4 cloud build.
+"""Run the legacy 37 suites on an assembled 1.5.4 cloud build.
 
 Run python release/cloud_checks.py from a disposable checkout after build-cloud.sh.
 Keep the 1.1.8 build-time checks intact. Adapt only a temporary copy of their
@@ -31,12 +31,15 @@ def prepare(root):
     for name, old, uid in (("admin", "aa['id'].upper()", "aa['id']"), ("pass", "uid", "uid"), ("redeem", "i", "i")):
         edit(name + ".py", ("os.environ['KARMA_ADMIN_IDS']=" + old,
              'ac.DB.execute("INSERT INTO karma_owner VALUES(1,?)",(' + uid + ',));ac.DB.commit()'))
-    edit("admin.py", ("))['admin']", ")).get('admin',False)"),
+    edit("reconnect.js", ("vm.createContext({Date:", "vm.createContext({window:{dispatchEvent(e){assert.equal(e.type,'karma-reconnect-failed')}},Event,Date:"))
+    edit("admin.py", ("len(me['adminItems'])==len(ac.CAT['store'])",
+                      "{item['id'] for item in me['adminItems']}==set(ac.CAT['store'])|set(ac.CAT['case_items'])|{item['id'] for item in ac.karma_pass.C['items']}"),
+         ("))['admin']", ")).get('admin',False)"),
          ("os.environ.pop('KARMA_ADMIN_IDS');await", "ac.DB.execute('DELETE FROM karma_owner');ac.DB.commit();await"))
     edit("rc2_integration.py", ("c.get(url+'/'+path)", "c.get(url+'/'+(path[5:-5] if path.startswith('info-') and path.endswith('.html') else path))"))
     for name in ("cache.js", "stability.py"):
-        edit(name, ("1.1.0-rc2", "1.4.4"))
-    edit("web_browser.py", ("karma-v110-rc2-", "karma-v144"))
+        edit(name, ("1.1.0-rc2", "1.5.4"))
+    edit("web_browser.py", ("karma-v110-rc2-", "karma-v154"))
 
     def ui(test, *pairs):
         edit(test + "_browser.py", *pairs)

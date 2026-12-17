@@ -49,8 +49,8 @@ def board(uid, season=None):
     base = "FROM karma_season_rank r JOIN karma_users u ON r.account='acct:'||u.id WHERE r.season=? AND r.played>=5"
 
     def item(row):
-        u, rp, played, wins = row
-        p = c.public_profile(u)
+        u, raw, rp, played, wins = row
+        p = c.profile_summary(u, raw, (rp, played, wins))
         return dict(
             id=u,
             name=p["name"],
@@ -64,16 +64,18 @@ def board(uid, season=None):
         )
 
     rows = db.execute(
-        "SELECT u.id,r.points,r.played,r.wins "
+        "SELECT u.id,u.profile,r.points,r.played,r.wins "
         + base
         + " ORDER BY r.points DESC,r.wins DESC,r.account ASC LIMIT 100",
         (s,),
     ).fetchall()
-    r = db.execute(
-        "SELECT points,played,wins FROM karma_season_rank WHERE season=? AND account=?",
-        (s, ac.rank_id(uid)),
-    ).fetchone() or (0, 0, 0)
-    me = item((uid, *r))
+    raw, points, played, wins = db.execute(
+        "SELECT u.profile,r.points,r.played,r.wins FROM karma_users u "
+        "LEFT JOIN karma_season_rank r ON r.season=? AND r.account=? WHERE u.id=?",
+        (s, ac.rank_id(uid), uid),
+    ).fetchone()
+    r = (points or 0, played or 0, wins or 0)
+    me = item((uid, raw, *r))
     me["position"] = None
     if r[1] >= 5:
         me["position"] = (

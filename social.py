@@ -12,16 +12,31 @@ LIMITS = defaultdict(deque)
 ROOMS = {}
 QUEUE = {}
 REACTIONS = {
-    "gg": "Gera partija!",
-    "wow": "😮",
-    "laugh": "😄",
-    "nice": "👏",
-    "oops": "😅",
-    "luck": "Sėkmės!",
+    "laugh": "Juokas",
+    "cool": "Kietas",
     "move": "Geras ėjimas!",
+    "nice": "Puiku!",
+    "smug": "Pasitikėjimas",
+    "clap": "Plojimai",
     "thanks": "Ačiū!",
-    "think": "🤔",
-    "fire": "🔥",
+    "love": "Meilė",
+    "kiss": "Bučinys",
+    "gift": "Dovana",
+    "wow": "Nuostaba",
+    "tearlaugh": "Juokas iki ašarų",
+    "angry": "Pyktis",
+    "sad": "Liūdesys",
+    "oops": "Ups!",
+    "think": "Mąstau",
+    "luck": "Sėkmės!",
+    "gg": "Gera partija!",
+    "special2": "Specialioji korta 2",
+    "special3": "Specialioji korta 3",
+    "special10": "Specialioji korta 10",
+    "sleepy": "Mieguistas",
+    "nervous": "Nerimas",
+    "cheer": "Valio!",
+    "fire": "Liepsna"
 }
 
 
@@ -58,14 +73,7 @@ def related(uid):
     ]
 
 
-def player(uid, viewer=None):
-    row = ac.DB.execute("SELECT profile FROM karma_users WHERE id=?", (uid,)).fetchone()
-    if not row:
-        return None
-    p = json.loads(row[0])
-    r = ac.DB.execute(
-        "SELECT points,played,wins FROM rank_players WHERE account=?", (ac.rank_id(uid),)
-    ).fetchone() or (0, 0, 0)
+def card_summary(uid, p, r, friend):
     d = {
         "id": uid,
         "name": p["name"],
@@ -75,7 +83,7 @@ def player(uid, viewer=None):
         "rankPlayed": r[1],
         "rankWins": r[2],
     }
-    if viewer and relationship(viewer, uid) == "friend":
+    if friend:
         d["online"] = time.monotonic() - PRESENCE.get(uid, -1000000) < 65
     return d
 
@@ -100,29 +108,39 @@ def snapshot(uid):
     for key, v in list(PRESENCE.items()):
         if now - v > 90:
             PRESENCE.pop(key, None)
-    with ac.DB:
-        ac.DB.execute("DELETE FROM karma_invites WHERE expires<=?", (t,))
-    friends = []
-    incoming = []
-    outgoing = []
-    invites = []
-    for other, s, accepted in related(uid):
-        p = player(other, uid)
-        if p:
-            (friends if accepted else outgoing if s == uid else incoming).append(p)
-    for i, s, c, e in ac.DB.execute(
-        "SELECT id,sender,room,expires FROM karma_invites WHERE recipient=? AND expires>?", (uid, t)
-    ):
-        if relationship(uid, s) == "friend" and valid_room(c, s):
-            invites.append({"id": i, "sender": player(s, uid), "expires": e})
+    # Expiry is enforced here and at acceptance. The invite write path
+    # already removes expired rows, so polling never needs a transaction.
+    friends, incoming, outgoing, invites = [], [], [], []
+    accepted_players = {}
+    rows = ac.DB.execute("""
+        SELECT u.id, f.sender, f.accepted, u.profile, r.points, r.played, r.wins
+        FROM karma_friends f
+        JOIN karma_users u ON u.id = CASE WHEN f.a = ? THEN f.b ELSE f.a END
+        LEFT JOIN rank_players r ON r.account = (? || u.id)
+        WHERE f.a = ? OR f.b = ?
+    """, (uid, ac.rank_id(""), uid, uid))
+    for other, sender, accepted, raw, rp, played, wins in rows:
+        player = card_summary(other, json.loads(raw), (rp or 0, played or 0, wins or 0), accepted)
+        if accepted:
+            accepted_players[other] = player
+            friends.append(player)
+        else:
+            (outgoing if sender == uid else incoming).append(player)
+    if accepted_players:
+        for i, sender, code, expires in ac.DB.execute(
+            "SELECT id,sender,room,expires FROM karma_invites WHERE recipient=? AND expires>?", (uid, t)
+        ):
+            if sender in accepted_players and valid_room(code, sender):
+                invites.append({"id": i, "sender": accepted_players[sender], "expires": expires})
     friends.sort(key=lambda p: (not p["online"], p["name"].casefold()))
-    gift = rewards.state(uid)
+    day = rewards.day()
+    gift = ac.DB.execute("SELECT last_day FROM karma_login_rewards WHERE user_id=?", (uid,)).fetchone()
     return dict(
         friends=friends,
         incoming=incoming,
         outgoing=outgoing,
         invites=invites,
-        gift={"day": gift["day"], "claimed": gift["claimed"]},
+        gift={"day": day, "claimed": bool(gift and gift[0] == day)},
     )
 
 
@@ -186,18 +204,31 @@ async def handler(request):
                 rows = db.execute("SELECT id,profile FROM karma_users WHERE id=?", (q,))
             else:
                 rows = db.execute("SELECT id,profile FROM karma_users WHERE id!=?", (uid,))
+            matches = {}
             for i, raw in rows:
-                if i != uid and (i == q or q in json.loads(raw)["name"].casefold()):
-                    results.append({**player(i, uid), "relationship": relationship(uid, i)})
-                    if len(results) >= 20:
+                profile = json.loads(raw)
+                if i != uid and (i == q or q in profile["name"].casefold()):
+                    matches[i] = profile
+                    if len(matches) >= 20:
                         break
+            if matches:
+                relations = {i: "friend" if accepted else "outgoing" if sender == uid else "incoming"
+                             for i, sender, accepted in related(uid)}
+                params = tuple(ac.rank_id(i) for i in matches)
+                slots = ",".join("?" for _ in params)
+                ranks = {k: values for k, *values in db.execute(
+                    f"SELECT account,points,played,wins FROM rank_players WHERE account IN ({slots})", params)}
+                for i, profile in matches.items():
+                    rel = relations.get(i, "none")
+                    player = card_summary(i, profile, ranks.get(ac.rank_id(i), (0,0,0)), rel == "friend")
+                    results.append({**player, "relationship": rel})
             return ac.respond({"results": results})
         if op in ("request", "accept", "remove", "invite"):
             if (
                 not isinstance(other, str)
                 or not re.fullmatch(r"[a-f0-9]{24}", other)
                 or other == uid
-                or not player(other)
+                or not db.execute("SELECT 1 FROM karma_users WHERE id=?", (other,)).fetchone()
             ):
                 raise ValueError("Žaidėjas nerastas.")
             rel = relationship(uid, other)

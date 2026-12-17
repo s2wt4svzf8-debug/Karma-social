@@ -24,6 +24,9 @@ python release/prepare_150.py
 python release/prepare_151.py
 python release/prepare_152.py
 python release/prepare_153.py
+python release/prepare_154.py
+PYTHONPATH=. python release/test_154.py
+if command -v node >/dev/null; then node release/test_154.js; fi
 PYTHONPATH=. python release/test_153.py
 if command -v node >/dev/null; then node release/test_153.js; fi
 PYTHONPATH=. python release/test_152.py

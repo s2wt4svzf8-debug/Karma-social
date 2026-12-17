@@ -54,7 +54,7 @@ async def main():
         await wx.send_json({'op':'reaction','reaction':'gg'});p=await read_type(wx,'reaction');q=await read_type(wy,'reaction');ok(p==q and p['player']=='Edvinas','Reaction broadcasts to actual room clients')
         await wx.send_json({'op':'reaction','reaction':'wow'});await read_type(wx,'error');ok(True,'Reaction cooldown')
         rm=a.ROOMS[code]
-        for rid in ('luck','move','thanks','think','fire'):
+        for rid in sorted(set(social.REACTIONS) - {"gg"}):
             rm['players'][0]['reactionAt']=0
             await wx.send_json({'op':'reaction','reaction':rid});p=await read_type(wx,'reaction');q=await read_type(wy,'reaction');ok(p==q and p['reaction']==rid,'New reaction reaches both clients: '+rid)
         rm['phase']='finished';rm['order']=[0,1];await a.broadcast(rm);await read_type(wx,'state');await read_type(wy,'state');old=rm['matchId']

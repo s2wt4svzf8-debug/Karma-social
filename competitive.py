@@ -32,13 +32,17 @@ def rank_name(rp, played):
 def public_profile(uid):
     if not valid_id(uid):
         return None
-    row = ac.DB.execute("SELECT profile FROM karma_users WHERE id=?", (uid,)).fetchone()
+    row = ac.DB.execute(
+        "SELECT u.profile,r.points,r.played,r.wins FROM karma_users u "
+        "LEFT JOIN rank_players r ON r.account=? WHERE u.id=?", (ac.rank_id(uid), uid)
+    ).fetchone()
     if not row:
         return None
-    p = json.loads(row[0])
-    r = ac.DB.execute(
-        "SELECT points,played,wins FROM rank_players WHERE account=?", (ac.rank_id(uid),)
-    ).fetchone() or (0, 0, 0)
+    return profile_summary(uid, row[0], row[1:] if row[1] is not None else (0, 0, 0))
+
+
+def profile_summary(uid, raw, r):
+    p = json.loads(raw)
     s = p["stats"]
     title_id = p.get("cosmetics", {}).get("title", "none")
     title = (
@@ -68,9 +72,9 @@ def public_profile(uid):
 def leaderboard(uid):
     base = "FROM rank_players r JOIN karma_users u ON r.account='acct:'||u.id WHERE r.played>=5"
     rows = ac.DB.execute(
-        "SELECT u.id " + base + " ORDER BY r.points DESC,r.wins DESC,r.account ASC LIMIT 100"
+        "SELECT u.id,u.profile,r.points,r.played,r.wins " + base + " ORDER BY r.points DESC,r.wins DESC,r.account ASC LIMIT 100"
     ).fetchall()
-    items = [dict(public_profile(r[0]), position=i) for i, r in enumerate(rows, 1)]
+    items = [dict(profile_summary(r[0], r[1], r[2:]), position=i) for i, r in enumerate(rows, 1)]
     me = public_profile(uid)
     position = None
     if me and me["rankPlayed"] >= 5:
