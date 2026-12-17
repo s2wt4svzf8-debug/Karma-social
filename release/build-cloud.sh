@@ -36,3 +36,8 @@ python -m compileall -q app.py karma_db.py accounts.py
 python release/prepare_155.py
 PYTHONPATH=. python release/test_155.py
 if command -v node >/dev/null; then node release/test_155.js; fi
+python release/prepare_156.py
+if command -v node >/dev/null; then
+  node release/test_155.js
+  node release/test_156.js
+fi
