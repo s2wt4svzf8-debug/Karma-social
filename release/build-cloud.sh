@@ -23,6 +23,9 @@ PYTHONPATH=. python release/test_146.py
 python release/prepare_150.py
 python release/prepare_151.py
 python release/prepare_152.py
+python release/prepare_153.py
+PYTHONPATH=. python release/test_153.py
+if command -v node >/dev/null; then node release/test_153.js; fi
 PYTHONPATH=. python release/test_152.py
 PYTHONPATH=. python release/test_150.py
 PYTHONPATH=. python release/test_cloud_dialect.py

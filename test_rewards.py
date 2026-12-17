@@ -68,7 +68,7 @@ async def main():
             with ac.DB:ac.DB.execute('UPDATE karma_ad_attempts SET created=? WHERE token=?',(time.time()-5,t))
             await reward(x,'finish',400,token=t);await reward(x,'cancel',token=t);ok(True,'Changing ad mode invalidates pending claim')
             rw.MODE='demo';today+=datetime.timedelta(days=1)
-            rw.QUEUE[ac.rank_id(uid)]={}
+            rw.QUEUE[ac.rank_id(uid)]={"ws":type("Socket",(),{"closed":False})(),"since":time.time()}
             try:
                 await reward(x,'daily',400);await reward(x,'start',400,kind='credits');ok(True,'Rewards cannot be claimed during matchmaking')
             finally:rw.QUEUE.pop(ac.rank_id(uid),None)
