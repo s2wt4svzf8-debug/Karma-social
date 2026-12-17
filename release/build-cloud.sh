@@ -41,3 +41,9 @@ if command -v node >/dev/null; then
   node release/test_155.js
   node release/test_156.js
 fi
+python release/prepare_157.py
+if command -v node >/dev/null; then
+  node release/test_155.js
+  node release/test_156.js
+  node release/test_157.js
+fi
