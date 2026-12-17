@@ -22,6 +22,8 @@ python release/prepare_146.py
 PYTHONPATH=. python release/test_146.py
 python release/prepare_150.py
 python release/prepare_151.py
+python release/prepare_152.py
+PYTHONPATH=. python release/test_152.py
 PYTHONPATH=. python release/test_150.py
 PYTHONPATH=. python release/test_cloud_dialect.py
 python -m compileall -q app.py karma_db.py accounts.py
