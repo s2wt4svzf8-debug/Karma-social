@@ -47,3 +47,13 @@ if command -v node >/dev/null; then
   node release/test_156.js
   node release/test_157.js
 fi
+python release/prepare_160.py
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_154.py
+if command -v node >/dev/null; then
+  node release/test_154.js
+  node release/test_155.js
+  node release/test_156.js
+  node release/test_157.js
+  node release/test_160.js
+fi
