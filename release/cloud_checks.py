@@ -1,4 +1,4 @@
-"""Run the legacy 37 suites on an assembled 1.7.0 cloud build.
+"""Run the legacy 37 suites on an assembled 1.7.1 cloud build.
 
 Run python release/cloud_checks.py from a disposable checkout after build-cloud.sh.
 Keep the 1.1.8 build-time checks intact. Adapt only a temporary copy of their
@@ -36,10 +36,16 @@ def prepare(root):
                       "{item['id'] for item in me['adminItems']}==set(ac.CAT['store'])|set(ac.CAT['case_items'])|{item['id'] for item in ac.karma_pass.C['items']}"),
          ("))['admin']", ")).get('admin',False)"),
          ("os.environ.pop('KARMA_ADMIN_IDS');await", "ac.DB.execute('DELETE FROM karma_owner');ac.DB.commit();await"))
-    edit("rc2_integration.py", ("c.get(url+'/'+path)", "c.get(url+'/'+(path[5:-5] if path.startswith('info-') and path.endswith('.html') else path))"))
+    # Compressed variants are negotiated on the same route as the original.
+    edit("rc2_integration.py", ("async with sem, c.get(url+'/'+path) as r:", """asset=path.removesuffix('.gz')
+                route=asset[5:-5] if asset.startswith('info-') and asset.endswith('.html') else asset
+                encoding='gzip' if path.endswith('.gz') else 'identity'
+                async with sem, c.get(url+'/'+route,headers={'Accept-Encoding':encoding},auto_decompress=False) as r:"""))
+    edit("cache.js",("precache.every(r=>r.cache==='reload')","precache.every(r=>r.cache===(r.url.includes('?v=1.7.1')?'default':'reload'))"),
+         ("precache forces fresh fetch","versioned assets reuse HTTP cache and other assets reload"))
     for name in ("cache.js", "stability.py"):
-        edit(name, ("1.1.0-rc2", "1.7.0"))
-    edit("web_browser.py", ("karma-v110-rc2-", "karma-v170"))
+        edit(name, ("1.1.0-rc2", "1.7.1"))
+    edit("web_browser.py", ("karma-v110-rc2-", "karma-v171"))
 
     def ui(test, *pairs):
         edit(test + "_browser.py", *pairs)
