@@ -1,4 +1,4 @@
-"""Run the legacy 37 suites on an assembled 1.6.0 cloud build.
+"""Run the legacy 37 suites on an assembled 1.7.0 cloud build.
 
 Run python release/cloud_checks.py from a disposable checkout after build-cloud.sh.
 Keep the 1.1.8 build-time checks intact. Adapt only a temporary copy of their
@@ -38,8 +38,8 @@ def prepare(root):
          ("os.environ.pop('KARMA_ADMIN_IDS');await", "ac.DB.execute('DELETE FROM karma_owner');ac.DB.commit();await"))
     edit("rc2_integration.py", ("c.get(url+'/'+path)", "c.get(url+'/'+(path[5:-5] if path.startswith('info-') and path.endswith('.html') else path))"))
     for name in ("cache.js", "stability.py"):
-        edit(name, ("1.1.0-rc2", "1.6.0"))
-    edit("web_browser.py", ("karma-v110-rc2-", "karma-v160"))
+        edit(name, ("1.1.0-rc2", "1.7.0"))
+    edit("web_browser.py", ("karma-v110-rc2-", "karma-v170"))
 
     def ui(test, *pairs):
         edit(test + "_browser.py", *pairs)
@@ -88,7 +88,7 @@ if __name__ == '__main__':
     source = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for pattern in ('*.py','test_*.js','*_catalog.json','owner-panel.html'):
+        for pattern in ('*.py','test_*.js','*_catalog.json','owner-panel.html','commerce.sql'):
             for path in source.glob(pattern):
                 shutil.copyfile(path, root/path.name)
         shutil.copytree(source/'public',root/'public')

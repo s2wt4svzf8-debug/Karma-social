@@ -30,3 +30,17 @@ CREATE TABLE IF NOT EXISTS karma_owner(slot INTEGER PRIMARY KEY CHECK(slot=1),us
 
 CREATE TABLE IF NOT EXISTS karma_email_verified(user_id TEXT PRIMARY KEY,email TEXT NOT NULL,verified_at BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS karma_email_tokens(digest TEXT PRIMARY KEY,user_id TEXT NOT NULL,email TEXT NOT NULL,purpose TEXT NOT NULL CHECK(purpose IN ('verify','reset')),created BIGINT NOT NULL,expires BIGINT NOT NULL,UNIQUE(user_id,purpose));
+CREATE TABLE IF NOT EXISTS karma_orders(
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL, sku TEXT NOT NULL, cents INTEGER NOT NULL CHECK(cents>0),
+ season INTEGER NOT NULL, channel TEXT NOT NULL CHECK(channel IN ('simulation','test','live')),
+ provider_id TEXT UNIQUE, state TEXT NOT NULL CHECK(state IN ('pending','paid','canceled','failed','review','refund_review')),
+ created BIGINT NOT NULL, settled BIGINT, delivered INTEGER NOT NULL DEFAULT 0 CHECK(delivered IN (0,1))
+);
+CREATE INDEX IF NOT EXISTS karma_orders_player ON karma_orders(user_id,created);
+CREATE INDEX IF NOT EXISTS karma_orders_created ON karma_orders(created);
+CREATE INDEX IF NOT EXISTS karma_orders_paid ON karma_orders(settled);
+CREATE TABLE IF NOT EXISTS karma_reward_settings(
+ slot INTEGER PRIMARY KEY CHECK(slot=1), revision INTEGER NOT NULL,
+ enabled INTEGER NOT NULL CHECK(enabled IN (0,1)), bank INTEGER NOT NULL CHECK(bank BETWEEN 1 AND 10000),
+ credits INTEGER NOT NULL CHECK(credits BETWEEN 1 AND 10), daily_limit INTEGER NOT NULL CHECK(daily_limit BETWEEN 1 AND 5)
+);

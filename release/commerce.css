@@ -1,0 +1,25 @@
+#kaAdmin{scroll-margin:10px}
+#karmaAccountDialog:has(#kaAdminPanel:not([hidden])){width:min(510px,calc(100% - 16px))}
+#kaAdminPanel:not([hidden]){background:linear-gradient(160deg,#162d39,#0c1d29 60%);padding:12px;border:1px solid #9a805747;border-radius:16px;margin:0 0 16px;gap:12px;font-variant-numeric:tabular-nums}
+#kaAdminPanel .kmHead{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:6px;color:#ffda8b;font-size:13px;font-weight:750}
+#kaAdminPanel .kmHead small{font-size:10px;letter-spacing:1.6px;color:#aac0ca}
+#kaAdminPanel #kmNav,#kaAdminPanel .kmPeriods,#kaAdminPanel .kmGrid,#kaAdminPanel #kmPersonal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#kmPersonal>*{grid-column:1/-1;min-width:0}
+#kaAdminPanel #kmPersonal>strong{font-size:16px;margin-top:3px}
+#kaAdminPanel .kmPeriods{grid-template-columns:1.4fr 1fr 1fr .65fr;gap:4px}
+#kaAdminPanel :is(#kmNav,.kmPeriods) button{padding:5px 2px;font-size:13px;line-height:1.2;background:#10232f;border:1px solid #36515e;border-radius:10px;color:#b9cdd5}
+#kaAdminPanel :is(#kmNav,.kmPeriods) button[aria-pressed=true]{background:#e8c486;color:#10242e;border-color:#ffe1a3;font-weight:800}
+#kaAdminPanel #kmBusiness,#kaAdminPanel .kmCard{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#kaAdminPanel .kmCard,#kaAdminPanel .kmMetric{padding:12px;background:#1a33414d;border-radius:12px;border:1px solid #86b1c02b;min-width:0;overflow-wrap:anywhere}
+#kaAdminPanel .kmMetric b{font-size:20px;color:#f7d99c;letter-spacing:-.4px}
+#kaAdminPanel .kmMetric:first-child b,#kaAdminPanel .kmInfo,#kaAdminPanel [role=status]{color:#8ce6c4}
+#kaAdminPanel .kmMetric small,#kaAdminPanel .kmLine small{font-size:12px;color:#a6c1cb}
+#kaAdminPanel .kmLine{border-top:1px solid #8bb9d026;padding-top:9px}
+#kaAdminPanel .kmLine b,#kaAdminPanel label{font-size:13px;color:#e3eff4}
+#kaAdminPanel .kaChests>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+#kaAdminPanel .kaChests button{font-size:11px}
+#kaAdminPanel select{max-width:100%;text-overflow:ellipsis}
+#kaAdminPanel .kaAdminQuick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#kaAdminPanel .kaAdminQuick button{font-size:14px;padding:4px}
+@media(min-width:440px){#kaAdminPanel #kmNav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:389px){#kaAdminPanel .kaChests>div{grid-template-columns:repeat(2,minmax(0,1fr))}#kaAdminPanel .kmPeriods button{font-size:11px}}
