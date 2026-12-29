@@ -68,3 +68,6 @@ PYTHONPATH=. python release/test_170.py
 if command -v node >/dev/null; then
   for v in 153 154 155 156 157 160 171; do node release/test_$v.js; done
 fi
+
+python release/prepare_180.py
+PYTHONPATH=. python release/test_180.py
