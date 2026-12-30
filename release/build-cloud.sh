@@ -91,3 +91,13 @@ if command -v node >/dev/null; then
   node --check public/online.js
   for v in 153 154 155 156 157 160 171 191 192; do node release/test_$v.js; done
 fi
+
+python release/prepare_193.py
+PYTHONPATH=. python release/test_192.py
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_190.py
+if command -v node >/dev/null; then
+  node --check public/game.js
+  node --check public/online.js
+  for v in 153 154 155 156 157 160 171 191 192 193; do node release/test_$v.js; done
+fi
