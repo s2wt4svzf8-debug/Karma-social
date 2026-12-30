@@ -131,3 +131,14 @@ if command -v node >/dev/null; then
   for asset in game online gesture card-experience; do node --check public/$asset.js; done
   for v in 153 154 155 156 157 160 171 191 192 193 194 195 1951; do node release/test_$v.js; done
 fi
+
+python release/prepare_1100.py
+PYTHONPATH=. python release/test_1100.py
+PYTHONPATH=. python release/test_190.py
+PYTHONPATH=. python release/test_194.py
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_192.py
+if command -v node >/dev/null; then
+  for asset in accounts cases game pass rewards; do node --check public/$asset.js; done
+  node release/test_1100.js
+fi

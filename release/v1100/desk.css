@@ -1,0 +1,17 @@
+#kaAdminPanel #kmNav{grid-template-columns:repeat(3,minmax(0,1fr))}
+#kaAdminPanel #kmNav button{min-height:40px;font-size:clamp(11px,3vw,13px)}
+#kaAdminPanel .koRow{display:flex;align-items:center;justify-content:space-between;font-size:13px;border-top:1px solid #ffffff17;padding-top:8px}
+#kaAdminPanel .koRow button{max-width:95px;font-size:12px}
+#kaAdminPanel .koRow [aria-pressed=true]{color:#8ce6c4;border-color:#487e72}
+.koList,.koPerson[open]>*{min-width:0}
+.koPerson{border-top:1px solid #ffffff17;font-size:13px;overflow-wrap:anywhere}
+.koPerson summary,#koReceipts summary{padding:12px 0;cursor:pointer;color:#f5d399;font-weight:650}
+.koPerson[open]>*:not(summary){display:block;width:100%;margin-bottom:9px}
+#kaAdminPanel .koPerson .kmGrid[hidden]{display:none}
+#kaAdminPanel .koPerson input{min-width:0;width:100%}
+#koReceipts{padding:4px 12px;text-align:left;background:#102633;border-radius:12px;font-size:13px}
+#koReceipts .kmLine{padding:10px 0;border-top:1px solid #ffffff24}
+#koReceipts small{display:block;color:#b8d0d8;margin-top:3px}
+a.koGuide{display:inline-flex;justify-content:center;align-items:center;min-height:36px;margin:3px 6px;font-size:13px;font-weight:600;color:#f6d69d;text-decoration:underline;text-underline-offset:3px}
+.koSaving{font-size:11px;display:block;color:#99eac9}
+#kmAccess .kmPreview{display:flex;flex-wrap:wrap}
