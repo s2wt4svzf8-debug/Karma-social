@@ -81,7 +81,7 @@ async def main(stress):
             print("clients",sum(sizes),"rooms",len(sizes),"moves",len(delays),"views",steps*sum(sizes),
                   "reconnected",len(tables),"session reads",len(reads),
                   "all-seat ms p50/p95/max",*(round(delays[int((len(delays)-1)*f)],2) for f in (.5,.95,1)),flush=True)
-            if a.VERSION in ("1.9.2","1.9.3"):
+            if a.VERSION in ("1.9.2","1.9.3","1.9.4"):
                 assert len(reads)==len(delays)
             if hasattr(a,"_state_json"):
                 import json
@@ -115,7 +115,7 @@ async def main(stress):
                 elapsed=(time.perf_counter()-t)*1000
                 verify(q,r)
                 print("healthy peer behind 200ms stall:",round(elapsed,2),"ms",flush=True)
-                if a.VERSION in ("1.9.2","1.9.3") and sys.version_info>=(3,12):assert not resumed.is_set()
+                if a.VERSION in ("1.9.2","1.9.3","1.9.4") and sys.version_info>=(3,12):assert not resumed.is_set()
                 for i,ws in enumerate(peers):
                     if i!=fast:verify(await read(ws,moves=q["moves"]),r)
             finally:a._deliver=original
