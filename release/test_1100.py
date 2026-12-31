@@ -32,7 +32,7 @@ async def run():
                 assert (await c.get(url+'/health')).status==200
                 for op in ('restrict','players','grant','display','overview'):
                     await post(op,403,user)
-                assert len((await post('overview'))['ops']['placements'])==5
+                assert len((await post('overview'))['ops']['placements'])==len(ops.PAGES)
                 for path in ('','privacy','terms','support','privacy-settings'):
                     assert 'adsbygoogle.js' not in await page(path)
                 for name in ops.PAGES:

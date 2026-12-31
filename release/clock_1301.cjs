@@ -16,7 +16,7 @@ const port=Number(process.env.PORT||8782),base='http://127.0.0.1:'+port+'/';
   }
   if(process.env.REDUCED)await p.emulateMedia({reducedMotion:'reduce'});
   await p.goto(base);
-  if(!process.env.BASELINE)assert.equal(await p.evaluate(()=>window.KARMA_BUILD_VERSION),'1.30.1');
+  if(!process.env.BASELINE)assert.equal(await p.evaluate(()=>window.KARMA_BUILD_VERSION),process.env.EXPECT_VERSION||'1.30.1');
   if(account)await p.waitForFunction(()=>KarmaAccounts.active());
   await p.evaluate(()=>{
    document.querySelectorAll('dialog[open]').forEach(x=>x.close());TrojkeDemo.closeModal();

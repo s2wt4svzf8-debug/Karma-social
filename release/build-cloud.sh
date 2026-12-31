@@ -175,3 +175,15 @@ if command -v node >/dev/null; then
   for asset in game online sw karma-config; do node --check public/$asset.js; done
   for v in 160 171 192 193 194 195 1951; do node release/test_$v.js; done
 fi
+
+python release/prepare_1302.py
+PYTHONPATH=. python release/test_1302.py
+PYTHONPATH=. python release/test_1100.py
+PYTHONPATH=. python release/test_1200.py 1.30.2
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_192.py
+if command -v node >/dev/null; then
+  for asset in accounts game rewards online sw karma-config; do node --check public/$asset.js; done
+  node release/test_1302.js
+  for v in 160 171 192 193 194 195 1951; do node release/test_$v.js; done
+fi

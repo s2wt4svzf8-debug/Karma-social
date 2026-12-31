@@ -1,0 +1,17 @@
+#kaAdminPanel #kmNav button:last-child{grid-column:1/-1;color:#92e7cc;letter-spacing:.04em}
+#kaAdminPanel #kmNav button:last-child[aria-pressed=true]{color:#10232f;background:#92e7cc;border-color:#a5ffe9}
+#kaAdminPanel #kdToggle[aria-pressed=true]{background:#10232f;color:#a6f4d8;border:1px solid #78cfb2}
+#kaAdminPanel .koRow b{max-width:52%;text-align:right;color:#b9e8d6}
+#kdHud{position:fixed;inset:auto;top:calc(env(safe-area-inset-top,0px) + 56px);left:8px;z-index:2147483646;margin:0;padding:0 2px 0 9px;border-radius:11px;background:#071821f5;color:#e3f3ff;border:1px solid #517580;box-shadow:0 2px 8px #0004;max-width:calc(100vw - 8px);width:max-content;font:11px/1.45 ui-monospace,monospace;text-align:left;overflow:hidden}
+#kdHud:not([popover]),#kdHud:popover-open{display:flex;align-items:center}
+#kdHud div{cursor:move;touch-action:none;user-select:none;min-width:146px;padding:5px 0}
+#kdHud b,#kdHud span{display:block;white-space:nowrap}#kdHud b{color:#8deccc}
+#kdHud .kdExit{min-width:34px;min-height:40px;padding:0;background:none;color:#bcd3de;border:none;box-shadow:none;font-size:20px}
+#kaAdminPanel .kmMetric,#kaAdminPanel .kmLine{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#kaAdminPanel .kmLine small,#kaAdminPanel .kmMetric small{overflow-wrap:anywhere}
+#kaAdminPanel .kmMetric b{font-variant-numeric:tabular-nums}
+#kdRankGuide[hidden]{display:none}
+#kdHud{font-size:10px;left:calc(50vw - 83px);top:calc(env(safe-area-inset-top,0px) + 5px)}
+#kdHud div{min-width:120px;max-width:128px}
+#kdHud b,#kdHud span{overflow:hidden;text-overflow:ellipsis}
+#kdHud .kdExit{min-width:32px;min-height:36px}
