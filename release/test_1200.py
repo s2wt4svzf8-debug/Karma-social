@@ -37,6 +37,8 @@ def rewards():
 
 
 async def test():
+    import sys
+    expected_version=sys.argv[1] if len(sys.argv)>1 else "1.20.0"
     runner=web.AppRunner(a.app)
     await runner.setup()
     try:
@@ -53,7 +55,7 @@ async def test():
                     data=await res.json()
                     assert res.status==expected,(op,res.status,data.get("error"))
                     return data
-            async with c.get(base+"/health") as res:assert (await res.json())["version"]=="1.20.0"
+            async with c.get(base+"/health") as res:assert (await res.json())["version"]==expected_version
             await post({},"state",401)
             await post(h1,"request",id=bob)
             assert (await post(h2,"state",visible=True))["incoming"][0]["id"]==alice
