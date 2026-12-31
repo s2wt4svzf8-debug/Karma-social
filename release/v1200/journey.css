@@ -1,0 +1,44 @@
+#kjDialog{width:min(418px,calc(100vw - 20px));background:linear-gradient(155deg,#173b48,#0a1e2c 60%);border-color:#ad9261;font-variant-numeric:tabular-nums}
+#kjDialog .kaPanel{padding:clamp(12px,4vw,20px);gap:10px;grid-template-columns:minmax(0,1fr)}
+#kjDialog .kaHeader{align-items:center}
+#kjDialog .kaHeader>div{flex:1}
+#kjDialog h2{font-size:22px;margin:2px 0}
+#kjDialog button,.kjSwitch button{cursor:pointer;touch-action:manipulation}
+#kjDialog button:disabled{cursor:default}
+.kjBack{color:#ead5af;font:28px/1 system-ui;background:transparent;border:0;width:36px;height:40px}
+.kjTabs,.kjSwitch,.kjStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.kjSwitch{grid-template-columns:1fr 1fr;margin:10px 0}
+.kjTabs .kaBtn,.kjSwitch .kaBtn{position:relative;font-size:clamp(11px,3vw,13px);padding:10px 2px;min-height:40px}
+.kjTabs [aria-pressed=true],.kjSwitch [aria-pressed=true]{color:#102431;background:#e8c78b}
+.kjDot:after{content:'';position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:#7cf2bb;box-shadow:0 0 0 1px #164137}
+.kjMeta,.kjGoal{display:grid;gap:6px;line-height:1.28}
+.kjMeta b,.kjStatus,.kjVoters{font-size:13px;color:#8de3c0}
+.kjMeta small,.kjGoal small,.kjRank small{font-size:12px;color:#b9cfd9}
+.kjGoal{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#1a3644;border:1px solid #395665}
+.kjGoal strong{font-size:14px;font-weight:650}
+.kjGoal .kaBtn{font-size:12px;min-height:40px;padding:8px;min-width:76px}
+.kjGoal .kaBtn:disabled{color:#f2d89e;background:none;opacity:1;border:0}
+.kjDone .kaBtn:disabled{color:#8de3c0;font-size:20px}
+.kjBar{height:5px;border-radius:6px;background:#081823;overflow:hidden;margin:7px 0 3px}
+.kjBar i{height:100%;display:block;background:linear-gradient(90deg,#4fb797,#a4eac3);border-radius:6px}
+.kjStats>div{display:grid;text-align:center;padding:6px}
+.kjStats b{font-size:20px}
+.kjStats small{font-size:11px}
+.kjStatus:empty{display:none}
+.kjLesson{text-align:center}
+.kjLesson p{margin:2px 0;min-height:3.8em;line-height:1.35;font-size:14px}
+.kjTable,.kjHand{display:flex;justify-content:center;gap:12px;padding:12px}
+.kjTable{background:radial-gradient(ellipse,#28675a,#113e38);border:1px solid #6c8a77;border-radius:18px}
+#kjDialog .kjCard{display:grid;place-items:center;width:clamp(58px,17vw,80px);aspect-ratio:5/7;min-height:0;padding:0;border:2px solid #fff;background:#fffaf0;color:#142734;border-radius:9px;font:700 25px Georgia,serif;box-shadow:0 4px 8px #0005}
+#kjDialog .kjRed{color:#b32238}
+#kjDialog .kjCard:disabled{opacity:.42}
+#kjDialog .kjPlayed:disabled{opacity:1;outline:3px solid #80e7b6;transform:translateY(-5px)}
+.kjRank{margin:10px 0;padding:10px 12px;border-radius:12px;background:#173643}
+.kjVoters{display:block;overflow-wrap:anywhere;grid-column:1/-1}
+#karmaSocialDialog .ksTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#karmaSocialDialog .ksTabs button{padding-inline:3px;overflow-wrap:anywhere}
+#karmaSocialDialog .ksRow .kjAvatar{width:37px;height:37px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.kjAvatar img{width:100%;height:100%;object-fit:cover}
+#kjTrain{width:100%;margin-bottom:10px}
+.kcPlayer.kjSelf{border-color:#e4c283;background:#254747}
+.kjAvatar svg{width:100%;height:100%}
