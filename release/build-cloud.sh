@@ -165,3 +165,13 @@ if command -v node >/dev/null; then
   for asset in public/*.js; do node --check "$asset"; done
   for v in 153 154 155 156 157 160 171 191 192 193 194 195 1951 1100 1300; do node release/test_$v.js; done
 fi
+
+python release/prepare_1301.py
+PYTHONPATH=. python release/test_1301.py
+PYTHONPATH=. python release/test_1200.py 1.30.1
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_192.py
+if command -v node >/dev/null; then
+  for asset in game online sw karma-config; do node --check public/$asset.js; done
+  for v in 160 171 192 193 194 195 1951; do node release/test_$v.js; done
+fi
