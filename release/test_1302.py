@@ -28,7 +28,7 @@ async def run():
             await get('/api/owner-diagnostics',{},403)
             await get('/api/owner-diagnostics',regular,403)
             report=await get('/api/owner-diagnostics',admin)
-            assert report['version']=='1.30.2' and len(report['slots'])==7
+            assert report['version']==a.VERSION and len(report['slots'])==7
             assert set(report['slots'].values())=={'ok'}
             assert not ({'email','account','token','players','profile'} & report.keys())
             with patch.dict(os.environ,KARMA_DISABLE_DISPLAY_ADS='1'):

@@ -1,0 +1,9 @@
+#kaAdminPanel #kmAccess{grid-template-columns:minmax(0,1fr)}
+#kmAccess .kmPublicTitle{font-size:14px;color:#ffdf9c;margin-top:4px}
+#kmAccess .kmPreview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#kmAccess .kmPreview a,#kaAdminPanel .kmStatusLink{min-height:44px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+#kmAccess .kmPublic a{color:#d8fff1;background:#143d40;border:1px solid #42756d;font-weight:600}
+#kmAccess .kmMock summary{font-size:13px;color:#c4d7df;cursor:pointer;padding:12px 0}
+#kaAdminPanel .kmStatusLink{display:flex;align-items:center;color:#ace4ff;text-underline-offset:3px}
+#kmAccess a:focus-visible,#kaAdminPanel .kmStatusLink:focus-visible{outline:2px solid #ffdf9c;outline-offset:1px}
+#kmAccess .kmPreview a:last-child:nth-child(odd){grid-column:1/-1}
