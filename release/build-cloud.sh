@@ -200,3 +200,20 @@ if command -v node >/dev/null; then
   node release/test_1303.js
   for v in 160 171 192 193 194 195 1951; do node release/test_$v.js; done
 fi
+
+python release/prepare_1400.py
+PYTHONPATH=. python release/test_1400.py
+PYTHONPATH=. python release/test_1302.py
+PYTHONPATH=. python release/test_1100.py
+PYTHONPATH=. python release/test_1200.py 1.40.0
+PYTHONPATH=. python release/test_160.py
+PYTHONPATH=. python release/test_192.py
+PYTHONPATH=. python release/test_152.py
+if command -v node >/dev/null; then
+  for asset in accounts game online sw karma-config; do node --check public/$asset.js; done
+  for v in 160 171 192 193 194 195 1951 1302 1303; do node release/test_$v.js; done
+fi
+# Browser checks run only in GitHub CI, with a disposable DB and the runner's installed browser.
+if [ "${GITHUB_ACTIONS:-}" = true ]; then
+  sh release/check_browser_1400.sh
+fi
