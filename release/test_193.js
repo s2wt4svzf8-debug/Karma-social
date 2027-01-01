@@ -35,7 +35,7 @@ const no=()=>false;
 const ctx=vm.createContext({el,g,document:{querySelector:el},window:{KarmaCards:{
   isDealing:no,snapshot:h=>{measured++;return new Map([['a',1]])},
   layout:(h,n,w,t)=>{layouts++;slots=t;return false},settle:no},KarmaRules:{valid:c=>c.r==='K'}},
-  isDuo:no,isExpress:no,fitHand:no,updateCardControls:no,syncTurnClock:no,
+  isDuo:no,isExpress:no,fitHand:no,updateCardControls:no,syncTurnClock:no,checkpoint:no,
   availablePowerTargets:()=>[],powerCanOpen:no,powerCoins:10,esc:String,red:no,
   gameConfig:{chaos:['switch']},sel:[],opts:{animations:true},innerHeight:852,innerWidth:393,can:c=>c.r==='K',
   privateReveal:null,pendingSpecial:null,motionBaseline:null,motionDeckBefore:null,motionBusy:false,
