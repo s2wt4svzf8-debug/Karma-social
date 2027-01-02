@@ -150,5 +150,9 @@
   "Prieš botą · Nemokamai": {
     "en": "1 vs bot · Free",
     "ru": "С ботом · Бесплатно"
+  },
+  ". Pagal nutylėjimą po ėjimo papildoma ranka iki 3 kortų, kol yra kaladė.": {
+    "en": ". By default, draw back up to three cards after each turn while cards remain in the deck.",
+    "ru": ". По умолчанию после каждого хода добирай до трёх карт, пока колода не опустеет."
   }
 }

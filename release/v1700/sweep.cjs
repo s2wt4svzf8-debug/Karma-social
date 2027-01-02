@@ -2,6 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base='http://127.0.0.1:8782/';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME});
+ const failures=[];
  try{
  for(const [width,height,lang,login] of [[320,568,'en',false],[375,667,'ru',true],[393,852,'lt',true],[1280,800,'en',true],[844,390,'lt',false]]){
   const p=await b.newPage({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,serviceWorkers:'block',reducedMotion:'reduce'});
@@ -78,11 +79,10 @@ const base='http://127.0.0.1:8782/';
   console.log('JSErrors',width,errors);
   assert.deepEqual(errors,[]);
   if(changes)assert.equal(Object.values(changes).reduce((a,b)=>a+b,0),0,'unexpected updates on unchanged table');
-  if(!login){
-    await p.evaluate(()=>localStorage.clear());
+  try{
+    await p.addInitScript(()=>localStorage.removeItem('karma.guest.round.1'));
     await p.reload();
     await p.waitForFunction(()=>window.KarmaAccounts?.ready());
-  }
   await p.evaluate(l=>KarmaI18n.setLanguage(l),lang);
   await p.locator('#quick').click();
   assert.equal(await p.locator('#kjPracticeQuick,#kjFastBot,#modalBody [data-kx-open=tutorial]').count(),0);
@@ -103,7 +103,12 @@ const base='http://127.0.0.1:8782/';
   }
   assert.deepEqual(errors,[]);
   console.log('PASS first free match',width,lang);
+  }catch(e){
+    failures.push(width);
+    console.error('First match failed',width,errors,String(e).slice(0,600),await p.evaluate(()=>[document.querySelector('.screen.on')?.id,document.querySelector('dialog[open]')?.id,document.querySelector('dialog[open]')?.innerText.slice(-130)]));
+  }
   await p.close();
  }
+ assert.deepEqual(failures,[]);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

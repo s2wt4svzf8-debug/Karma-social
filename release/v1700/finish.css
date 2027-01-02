@@ -35,3 +35,7 @@
  :is(.kaDialog,#modal,#menu) button{transition:none!important}
  .kaDialog,#modal .dialog{scroll-behavior:auto!important}
 }
+@media(max-width:365px){
+  #modal .modeStatTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #modal .modeStatTabs .profileTab{white-space:normal;overflow-wrap:anywhere;line-height:1.16;height:auto;min-height:34px}
+}

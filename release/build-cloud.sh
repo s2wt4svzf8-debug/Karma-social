@@ -225,6 +225,7 @@ if command -v node >/dev/null; then
   node release/test_1600.js
 fi
 python release/prepare_1700.py
+PYTHONPATH=. python release/test_1700.py
 PYTHONPATH=. python release/test_1600.py 1.70.0
 PYTHONPATH=. python release/test_1400.py
 PYTHONPATH=. python release/test_1200.py 1.70.0

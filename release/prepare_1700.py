@@ -182,3 +182,45 @@ save(pub/'card-experience.js')
 s=(pub/'dialog-back.css').read_text()+'\n'+part('finish.css')
 save(pub/'dialog-back.css')
 print('KARMA 1.70.0 assembled')
+s=Path('seasons.py').read_text()
+swap("        FROM karma_season_rank WHERE season=?","""        FROM karma_season_rank r
+        JOIN karma_users eligible ON r.account='acct:'||eligible.id
+        WHERE r.season=?""")
+save(Path('seasons.py'))
+s=(pub/'social.js').read_text()
+swap("  let pendingRead=null, generation=0, lastRead=null;","""  let pendingRead=null, generation=0, lastRead=null;
+  const socialId=()=>window.KarmaAccounts?.get?.()?.id||null;
+  let previousUid=socialId();
+  function resetSocial(){
+    if(previousUid!==socialId()){
+      previousUid=socialId();
+      generation++;state=null;results=[];pendingRead=lastRead=null;
+      $('ksSearch').value='';
+      $('ksContent').replaceChildren();
+      $('ksTabInbox').textContent=tr('Užklausos','Inbox','Входящие');
+      const mini=$('friendMenuCount');
+      if(mini)mini.textContent='';
+      message('');
+      if(d.open)d.close();
+    }
+    syncRoom();
+    if(previousUid)refresh();
+  }""")
+swap("  window.addEventListener('karma-account-ready',syncRoom);","  window.addEventListener('karma-account-ready',resetSocial);")
+swap("""    generation++;
+    pendingRead=lastRead=null;""","""    const ticket=++generation, uid=socialId();
+    pendingRead=lastRead=null;""")
+swap("      const r = await api(op, body);","      const r = await api(op, body);\n      if(ticket!==generation || uid!==socialId())return;")
+swap("      if (op === 'join_invite') {","      if (op === 'join_invite') {\n        if(!d.open)return;")
+swap("    if (busy) return;\n    busy = true;\n    try {\n      results =", "    if (busy) return;\n    const ticket=generation, uid=socialId();\n    busy = true;\n    try {\n      results =")
+s=s.replace("results = (await api('search', { q: $('ksSearch').value })).results;","""const query=$('ksSearch').value;
+      const found=await api('search',{q:query});
+      if(uid!==socialId() || ticket!==generation || query!==$('ksSearch').value || !d.open)return;
+      results=found.results;""")
+s=s.replace("      message(e.message);\n    } finally {\n      busy = false;","      if(d.open && uid===socialId() && ticket===generation)message(e.message);\n    } finally {\n      busy = false;\n      if(uid!==socialId())refresh();")
+swap("  $('ksSearchForm').onsubmit = async (e) => {","""  $('ksSearch').addEventListener('input',()=>{
+    if(results.length){results=[];paint();}
+    message('');
+  });
+  $('ksSearchForm').onsubmit = async (e) => {""")
+save(pub/'social.js')
