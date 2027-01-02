@@ -158,7 +158,7 @@ async def main():
     for path in Path("public").glob("*.gz"):
         if path.with_suffix("").suffix in (".html",".css",".js"):
             assert gzip.decompress(path.read_bytes())==path.with_suffix("").read_bytes(),path
-    assert a.VERSION=="1.60.0"
+    assert a.VERSION==(__import__("sys").argv[1] if len(__import__("sys").argv)>1 else "1.60.0")
     runner=web.AppRunner(a.app)
     await runner.setup()
     try:

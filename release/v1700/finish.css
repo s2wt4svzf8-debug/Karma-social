@@ -1,0 +1,37 @@
+/* First game and dialogs */
+#modal .modeChoice>span:nth-child(2){min-width:0;overflow-wrap:anywhere;line-height:1.22}
+#modal #eventWeekly:after{right:11px}
+#modal .modeChoice>i{flex:none}
+#modal .profileTabs .profileTab{white-space:normal;overflow-wrap:anywhere;line-height:1.1;min-width:0;height:auto;min-height:34px;padding-block:4px}
+#kxBody .karmaTutorialStart{display:grid;gap:8px;grid-template-columns:1fr}
+#kxBody .karmaTutorialStart button,.kjBotStart{width:100%;min-width:0;min-height:44px;white-space:normal}
+.kjBotStart[hidden]{display:none!important}
+#kxBody .kjProgress{appearance:none;display:block;width:100%;height:5px;border:none;border-radius:8px;overflow:hidden;background:#324958;accent-color:#ebc57e}
+.kjProgress::-webkit-progress-bar{background:#324958}
+.kjProgress::-webkit-progress-value{background:linear-gradient(90deg,#c2945a,#ffe3a3);border-radius:8px}
+.kjProgress::-moz-progress-bar{background:#ebc57e}
+#kxBody .kxChoices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#kxBody .kxChoices button{min-width:44px;min-height:44px;flex:1 1 54px;white-space:normal}
+#kxBody .kxChoices button.kxCorrect{opacity:1;color:#d4ffda;border-color:#67d69c;background:#10483d}
+#modal .kjUnavailable{color:#aec2cd;font-size:12px;line-height:1.35}
+:is(#modal,.kaDialog,#menu) :is(button,input,select,a):focus-visible{outline:2px solid #f6d69d;outline-offset:2px}
+:is(#modal,.kaDialog) button:disabled{cursor:default}
+.kaDialog .kaHeader h2{overflow-wrap:anywhere;line-height:1.15}
+.kaDialog .kaHeader>div{min-width:0}
+.kaDialog .kaHeader .kaClose{flex-shrink:0}
+@media (max-width:360px),(max-height:620px){
+ #modal .modeChoices{gap:6px}
+ #modal .modeChoice{min-height:52px;padding:7px 9px;gap:8px}
+ #modal .modeChoice small{font-size:11px}
+ #modal .modeChoice b{font-size:14px}
+ #modal .profileTabs .profileTab{font-size:10px}
+ #kxBody{gap:8px}
+}
+@media (orientation:landscape) and (max-height:480px) and (min-width:660px){
+ #modal .modeChoices:has(#quickClassic){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #kxBody .karmaTutorialStart{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ :is(.kaDialog,#modal,#menu) button{transition:none!important}
+ .kaDialog,#modal .dialog{scroll-behavior:auto!important}
+}

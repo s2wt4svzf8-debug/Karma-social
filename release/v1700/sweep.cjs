@@ -77,6 +77,32 @@ const base='http://127.0.0.1:8782/';
   if(lang!=='lt')console.log('LANG',lang,width,JSON.stringify(texts).slice(0,3000));
   console.log('JSErrors',width,errors);
   assert.deepEqual(errors,[]);
+  if(changes)assert.equal(Object.values(changes).reduce((a,b)=>a+b,0),0,'unexpected updates on unchanged table');
+  if(!login){
+    await p.evaluate(()=>localStorage.clear());
+    await p.reload();
+    await p.waitForFunction(()=>window.KarmaAccounts?.ready());
+  }
+  await p.evaluate(l=>KarmaI18n.setLanguage(l),lang);
+  await p.locator('#quick').click();
+  assert.equal(await p.locator('#kjPracticeQuick,#kjFastBot,#modalBody [data-kx-open=tutorial]').count(),0);
+  await p.evaluate(()=>TrojkeDemo.closeModal());
+  await p.locator('#menuRules').click();
+  await p.locator('#kjTrain').click();
+    for(const i of [1,1,0,2]){
+      await p.locator('.kjLesson .kjHand button').nth(i).click();
+      if(i!==2)await p.locator('.kjLesson .kaBtn.primary:visible').last().click();
+    }
+    await p.locator('.kjLesson .kjBotStart').click();
+  if(login){
+    await p.waitForFunction(()=>window.TrojkeOnline.getRoom()?.phase==='playing');
+    assert.deepEqual(await p.evaluate(()=>{const r=TrojkeOnline.getRoom();return [r.players.length,!!r.rules.solo,Number(r.rules.stake||0)]}),[2,true,0]);
+  }else{
+    await p.waitForFunction(()=>document.querySelector('#game.on'));
+    assert.equal(await p.evaluate(()=>TrojkeDemo.getGameConfig().players),2);
+  }
+  assert.deepEqual(errors,[]);
+  console.log('PASS first free match',width,lang);
   await p.close();
  }
  }finally{await b.close()}

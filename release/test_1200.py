@@ -132,7 +132,7 @@ async def test():
             await x.close()
             await y.close()
             print("PASS friend invite, rollback, private lobby, real moves, XP ownership, vote, cancel and rematch")
-        rewards(expected_version=="1.60.0")
+        rewards(expected_version in ("1.60.0","1.70.0"))
         for asset in ["social.js","social.css","game.js","notifications.js","competitive.js","online.js","index.html"]:
             path=Path("public")/asset
             assert gzip.decompress(Path(str(path)+".gz").read_bytes())==path.read_bytes()

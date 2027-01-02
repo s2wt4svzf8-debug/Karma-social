@@ -25,7 +25,7 @@ for(const file of fs.readdirSync('public').filter(n=>/^info-.*\.html$/.test(n)))
  assert.ok(!html.includes('target="_blank"'));
 }
 assert.ok(!read('index.html').includes('target="_blank"'));
-assert.ok(read('sw.js').includes('karma-v1600'));
+assert.ok(read('sw.js').includes(process.argv[2]||'karma-v1600'));
 console.log('PASS guest series, menu, internal guides and cache version');
 const refill={opts:{refill:false},gameConfig:{event:'duo'},g:{deck:[1,2,3]},sort(){},window:{}};
 vm.runInNewContext(game.slice(game.indexOf('  function replenish('),game.indexOf('  function drop(')),refill);

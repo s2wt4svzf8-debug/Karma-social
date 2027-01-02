@@ -19,7 +19,7 @@ class Node {
 }
 const clock=new Node(),statusNode=new Node();
 const ctx=vm.createContext({$:id=>id==='onlineStatus'?statusNode:clock});
-vm.runInContext(part('  function paintRoomClock','  timer = setInterval'),ctx);
+vm.runInContext(part('  function paintRoomClock',online.includes('  function watchTurn(')?'  function watchTurn':'  timer = setInterval'),ctx);
 for(const seconds of [10,6,5,4,3,2,1,0,10]){
  ctx.paintRoomClock(seconds);
  assert.equal(statusNode.classList.clockWarn,[5,4].includes(seconds));

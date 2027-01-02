@@ -1,0 +1,154 @@
+{
+  "Žaidėjas": {
+    "en": "Player",
+    "ru": "Игрок"
+  },
+  "Klasikinis": {
+    "en": "Classic",
+    "ru": "Классика"
+  },
+  "Pagrindinis KARMA režimas": {
+    "en": "The original KARMA mode",
+    "ru": "Основной режим KARMA"
+  },
+  "2 prieš 2 · Komandinis žaidimas": {
+    "en": "2 vs 2 · Team play",
+    "ru": "2 на 2 · Командная игра"
+  },
+  "už 1 kreditą gali 4,5 sek. peržiūrėti vieno pasirinkto priešininko ranką, už 3 kreditus – visų aktyvių priešininkų rankas. Pradžioje yra 10 peržiūros kreditų, jų likutis išlieka tarp partijų. Užverstos kortos neatskleidžiamos. Galias galima naudoti bet kuriuo aktyvios partijos momentu; per peržiūrą trumpam sustoja einamojo ėjimo laikmatis.": {
+    "en": "Spend 1 credit to see one opponent’s hand for 4.5 seconds, or 3 credits to see every active opponent’s hand. You start with 10 credits and keep unused credits between games. Face-down cards stay hidden. You can peek during any turn in an active unranked match. The turn timer pauses briefly while you look.",
+    "ru": "За 1 кредит можно на 4,5 секунды увидеть руку одного соперника, за 3 — руки всех активных соперников. Изначально у тебя 10 кредитов. Остаток сохраняется между партиями. Закрытые карты остаются скрытыми. В нерейтинговой партии можно смотреть карты даже во время чужого хода. Таймер хода ненадолго останавливается."
+  },
+  "🎁 Pakviesk draugą · Mano kodas": {
+    "en": "🎁 Invite a friend · My code",
+    "ru": "🎁 Пригласить друга · Мой код"
+  },
+  "Svečio profilis": {
+    "en": "Guest profile",
+    "ru": "Профиль гостя"
+  },
+  "Redaguok slapyvardį paspaudęs pieštuką prie vardo, o avatarą – palietęs jo paveikslėlį.": {
+    "en": "Tap the pencil to change your nickname or tap your avatar to choose a new one.",
+    "ru": "Нажми на карандаш рядом с именем, чтобы изменить ник, или на аватар, чтобы сменить его."
+  },
+  "KARMA klasika: išgraviruotas pikų ženklas mėlyname fone.": {
+    "en": "Classic KARMA · An engraved spade on blue.",
+    "ru": "Классика KARMA · Гравировка пик на синем фоне."
+  },
+  "Karališkoji karūna, auksas ir mėlynas aksomas.": {
+    "en": "A royal crown in gold and blue velvet.",
+    "ru": "Королевская корона, золото и синий бархат."
+  },
+  "Smaragdo žiedlapiai ir auksinė žvaigždė.": {
+    "en": "Emerald petals and a golden star.",
+    "ru": "Изумрудные лепестки и золотая звезда."
+  },
+  "Sidabrinė snaigė ir šaltai mėlynas kristalas.": {
+    "en": "A silver snowflake and an icy blue crystal.",
+    "ru": "Серебряная снежинка и ледяной голубой кристалл."
+  },
+  "Saulės spinduliai virš tolimo kalnų horizonto.": {
+    "en": "Sunbeams over distant mountains.",
+    "ru": "Солнечные лучи над далёкими горами."
+  },
+  "Švytintis ametisto žiedas ir violetinė folija.": {
+    "en": "A glowing amethyst ring and violet foil.",
+    "ru": "Сияющее кольцо аметиста и фиолетовая фольга."
+  },
+  "Spindintis kompasas tamsaus vandenyno gelmėse.": {
+    "en": "A shining compass in the deep ocean.",
+    "ru": "Сияющий компас в глубинах океана."
+  },
+  "Auksinis smėlio laikrodis ir senovinė bronza.": {
+    "en": "A golden hourglass and antique bronze.",
+    "ru": "Золотые песочные часы и старинная бронза."
+  },
+  "Liepsnos ženklo šerdis ir žėrintis auksas.": {
+    "en": "A flame emblem in glowing gold.",
+    "ru": "Символ пламени в сияющем золоте."
+  },
+  "Perlamutrinis mėnulis ir dangaus šviesa.": {
+    "en": "A pearly moon and celestial light.",
+    "ru": "Перламутровая луна и небесное сияние."
+  },
+  "Nakties mėnulis ir sidabrinės žvaigždės.": {
+    "en": "A midnight moon and silver stars.",
+    "ru": "Ночная луна и серебряные звёзды."
+  },
+  "Aukso rožės žiedlapiai ir rožinis perlas.": {
+    "en": "Golden rose petals and a pink pearl.",
+    "ru": "Лепестки золотой розы и розовая жемчужина."
+  },
+  "Juodo onikso rožė ir rožinio aukso linijos.": {
+    "en": "Black onyx rose with rose gold accents.",
+    "ru": "Роза из чёрного оникса с линиями из розового золота."
+  },
+  "Pašvaistės švytėjimas virš šiaurinių kalnų.": {
+    "en": "Aurora over northern mountains.",
+    "ru": "Северное сияние над горами."
+  },
+  "Juodoji saulė ir metalinis užtemimo vainikas.": {
+    "en": "Black sun with a metallic halo.",
+    "ru": "Чёрное солнце и металлический ореол."
+  },
+  "Smaragdinė gyvatė ir graviruoto aukso linijos.": {
+    "en": "Emerald snake and engraved gold lines.",
+    "ru": "Изумрудная змея и золотая гравировка."
+  },
+  "Žvaigždžių keliai ir švytintis dangaus ženklas.": {
+    "en": "Star trails and a glowing constellation.",
+    "ru": "Звёздные пути и сияющее созвездие."
+  },
+  "Auksinis saulės kompasas sodriame mėlyname fone.": {
+    "en": "A golden sun compass on deep blue.",
+    "ru": "Золотой солнечный компас на насыщенном синем фоне."
+  },
+  "Tavo KARMA paskyra": {
+    "en": "Your KARMA account",
+    "ru": "Твой аккаунт KARMA"
+  },
+  "El. paštas": {
+    "en": "Email",
+    "ru": "Электронная почта"
+  },
+  "Slaptažodis": {
+    "en": "Password",
+    "ru": "Пароль"
+  },
+  "Pakviesk draugą": {
+    "en": "Invite a friend",
+    "ru": "Пригласить друга"
+  },
+  "1 prieš 1 · Nemokamai": {
+    "en": "Free match vs bot",
+    "ru": "Бесплатно с ботом"
+  },
+  "Treniruotė": {
+    "en": "Practice",
+    "ru": "Тренировка"
+  },
+  "Apmokymas": {
+    "en": "Tutorial",
+    "ru": "Обучение"
+  },
+  "Prisijunk ir pakartok apmokymą, kad gautum paskyros apdovanojimą.": {
+    "en": "Sign in and repeat the tutorial to earn your account reward.",
+    "ru": "Войди и пройди обучение ещё раз, чтобы получить награду."
+  },
+  "Apmokymas užbaigtas": {
+    "en": "Tutorial complete",
+    "ru": "Обучение завершено"
+  },
+  "Ačiū, kad žaidi KARMA!": {
+    "en": "Thanks for playing KARMA!",
+    "ru": "Спасибо за игру в KARMA!"
+  },
+  "Šis įrenginys nepalaiko": {
+    "en": "Not supported here",
+    "ru": "Недоступно на этом устройстве"
+  },
+  "Prieš botą · Nemokamai": {
+    "en": "1 vs bot · Free",
+    "ru": "С ботом · Бесплатно"
+  }
+}
