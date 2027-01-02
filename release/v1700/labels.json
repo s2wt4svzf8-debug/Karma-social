@@ -154,5 +154,37 @@
   ". Pagal nutylėjimą po ėjimo papildoma ranka iki 3 kortų, kol yra kaladė.": {
     "en": ". By default, draw back up to three cards after each turn while cards remain in the deck.",
     "ru": ". По умолчанию после каждого хода добирай до трёх карт, пока колода не опустеет."
+  },
+  "ŽAIDĖJAS": {
+    "en": "PLAYER",
+    "ru": "ИГРОК"
+  },
+  "PRISIJUNGIMO BŪDAS": {
+    "en": "SIGN-IN METHOD",
+    "ru": "СПОСОБ ВХОДА"
+  },
+  "BANKAS / KREDITAI": {
+    "en": "TOKENS / CREDITS",
+    "ru": "ЖЕТОНЫ / КРЕДИТЫ"
+  },
+  "Prisijungę": {
+    "en": "Online",
+    "ru": "В сети"
+  },
+  "Žaidžiant prisijungus, partijos ir progresas saugomi serveryje.": {
+    "en": "When you sign in, your games and progress are saved on the server.",
+    "ru": "Если войти в аккаунт, партии и прогресс сохраняются на сервере."
+  },
+  "Svečio progresas lieka šiame įrenginyje. Jis automatiškai neperkeliamas į naują paskyrą.": {
+    "en": "Guest progress stays on this device. It is not transferred automatically to a new account.",
+    "ru": "Прогресс гостя остаётся на этом устройстве и автоматически не переносится в новый аккаунт."
+  },
+  "Pasuk telefoną vertikaliai": {
+    "en": "Turn your phone upright",
+    "ru": "Поверни телефон вертикально"
+  },
+  "Taip visos kortos, laikmatis ir žaidimo mygtukai bus tinkamai išdėstyti.": {
+    "en": "This keeps all cards, the timer and the controls in view.",
+    "ru": "Так будут видны все карты, таймер и кнопки игры."
   }
 }

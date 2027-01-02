@@ -74,12 +74,22 @@ const base='http://127.0.0.1:8782/';
   });
   const {tested,overflow,changes,cost,texts}=screens;
   console.log('SWEEP',width,lang,tested.length,JSON.stringify(overflow));
+  // The notification badge and avatar pencil intentionally straddle a corner.
+  assert.deepEqual(overflow.filter(k=>!/^(menu\/knLaunch|openProfile\/editProfileAvatar)=[1-7]$/.test(k)),[]);
   if(changes)console.log('RENDER60',width,cost,JSON.stringify(changes).slice(0,1200));
   if(lang!=='lt')console.log('LANG',lang,width,JSON.stringify(texts).slice(0,3000));
   console.log('JSErrors',width,errors);
   assert.deepEqual(errors,[]);
   if(changes)assert.equal(Object.values(changes).reduce((a,b)=>a+b,0),0,'unexpected updates on unchanged table');
   try{
+    if(width>height && height<600){
+      const rotate=p.locator('.karmaRotateNotice');
+      await rotate.waitFor({state:'visible'});
+      assert.match(await rotate.innerText(),/vertikaliai/);
+      await p.setViewportSize({width:height,height:width});
+      await rotate.waitFor({state:'hidden'});
+      console.log('PASS landscape prompt and return to portrait',width);
+    }
     await p.addInitScript(()=>localStorage.removeItem('karma.guest.round.1'));
     await p.reload();
     await p.waitForFunction(()=>window.KarmaAccounts?.ready());
