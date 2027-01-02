@@ -27,3 +27,14 @@ for(const file of fs.readdirSync('public').filter(n=>/^info-.*\.html$/.test(n)))
 assert.ok(!read('index.html').includes('target="_blank"'));
 assert.ok(read('sw.js').includes('karma-v1600'));
 console.log('PASS guest series, menu, internal guides and cache version');
+const refill={opts:{refill:false},gameConfig:{event:'duo'},g:{deck:[1,2,3]},sort(){},window:{}};
+vm.runInNewContext(game.slice(game.indexOf('  function replenish('),game.indexOf('  function drop(')),refill);
+const seat={hand:[]};
+refill.replenish(seat);
+assert.equal(seat.hand.length,3);
+assert.equal(refill.opts.refill,false);
+refill.gameConfig.event=undefined;
+refill.g.deck=[1,2,3];seat.hand=[];
+refill.replenish(seat);
+assert.equal(seat.hand.length,0);
+console.log('PASS guest cup overrides disabled refills without altering preferences');

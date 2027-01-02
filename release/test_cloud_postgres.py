@@ -46,6 +46,13 @@ with connect(dsn,autocommit=True) as admin:
             with db:seasons.record(db,ac.rank_id(uid),22,True,seasons.current())
         assert db.execute("SELECT points FROM karma_season_rank WHERE account=?",(ac.rank_id(uid),)).fetchone()[0]==44
         with db:
+            for _ in range(11):
+                seasons.record_cup(db,seasons.cup_week(),ac.rank_id(uid),4,2,False)
+        cup=seasons.cup_board(uid)
+        assert cup['me']['points']==40 and cup['me']['played']==10 and cup['me']['position']==1
+        assert seasons.board(uid)['me']['rankPlayed']==2 and not seasons.open_prizes(uid)
+        print("PASS PostgreSQL weekly standings, ten-match cap and separate monthly RP")
+        with db:
             for _ in range(2):db.execute("INSERT OR IGNORE INTO karma_ref_matches VALUES(?,?)",(uid,"m1"))
         assert db.execute("SELECT count(*) FROM karma_ref_matches WHERE invitee=?",(uid,)).fetchone()[0]==1
         try:PostgresDB(dsn,schema,local_test=True)

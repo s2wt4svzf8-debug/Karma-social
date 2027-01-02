@@ -81,6 +81,18 @@ for p in pages:
     s=p.read_text()
     if '<a class="brand"' not in s:continue
     owner=p.name.startswith('owner-')
+    guide=p.stem.removeprefix('owner-').removeprefix('info-').removesuffix('-display')
+    if guide in ('modes','ranked-guide'):
+        sections={
+            'modes':(
+                '<h2>Kaip žaisti turnyrą?</h2><p>Pasirink „Greitas žaidimas“ → „KARMA Events“. „Express Cup“ ir „Chaos Weekend“ žaidžiama dviese, o „Duo Cup“ varžosi dvi poros. Seriją laimi pirmieji du kartus laimėję partiją. Gali žaisti su botais arba perduoti privataus kambario kodą draugams. Tarp etapų visi dalyviai turi patvirtinti kitą partiją. Jei nori žaisti iki iškritimo, rinkis „Knockout“ su botais.</p>',
+                '<h2>How do I play a tournament?</h2><p>Open Quick Play → KARMA Events. Express Cup and Chaos Weekend are duels. Duo Cup is for two pairs. The first side to win twice takes the cup. Play against bots or share your private room code with friends. Everyone must confirm the next round. For elimination games against bots, choose Knockout.</p>'),
+            'ranked-guide':(
+                '<h2>Savaitės taurė</h2><p>Nuo pirmadienio 00.00 UTC įskaitomos pirmos 10 užbaigtų „Ranked“ partijų su automatiškai parinktais varžovais. Už pirmą vietą gauni 6 taškus, už paskutinę arba pasitraukimą – 0. Žaidžiant trise antra vieta verta 3 taškų. Žaidžiant keturiese antra vieta verta 4, trečia – 2 taškų. Surinkus po lygiai, aukščiau atsiduria daugiau kartų laimėjęs žaidėjas. Jei ir pergalių po lygiai, žaidėjai dalijasi vietą. Taurės taškai skaičiuojami atskirai nuo RP.</p>',
+                '<h2>Weekly Cup</h2><p>The first ten Ranked matchmaking results count each week, starting Monday at midnight UTC. A win scores 6 points. Last place or leaving scores 0. Second place scores 3 at a table of three. At a table of four, second scores 4 and third scores 2. Wins break ties, then players share the rank. Cup points are separate from RP.</p>')}
+        for language,section in zip(('lt','en'),sections[guide]):
+            end=s.index('</article>',s.index(f'<article id="{language}"'))
+            s=s[:end]+section+s[end:]
     header=bar.replace('data-guide-back href="/"','data-guide-back href="/#owner-ads"') if owner else bar
     s,n=re.subn('<header>.*?</header>',header,s,count=1,flags=re.S)
     assert n==1
@@ -170,6 +182,8 @@ swap("solo?.({variant:variant||'classic',max:players", "solo?.({event:config.eve
 swap('    gameConfig = { mode, stake, variant, layout, chaos, stage, players:', '    gameConfig = { event:config.event, mode, stake, variant, layout, chaos, stage, players:')
 swap("    if (!opts.refill || layout === 'express')","    if ((!gameConfig.event && !opts.refill) || layout === 'express')")
 swap('const can = (c) => window.KarmaRules.valid(c, top(), opts.allowEqual);','const can = (c) => window.KarmaRules.valid(c, top(), gameConfig.event ? true : opts.allowEqual);')
+swap("if (opts.refill) while (p.hand.length", "if (gameConfig.event || opts.refill) while (p.hand.length")
+swap("const willRefill = opts.refill &&", "const willRefill = (gameConfig.event || opts.refill) &&")
 swap("window.KarmaRules.group(cards, top(), opts.allowEqual)", "window.KarmaRules.group(cards, top(), gameConfig.event ? true : opts.allowEqual)")
 swap("      if(['showdown','knockout'].includes(c.variant)", """      if(c.event!=null && (!['duo','chaos','express'].includes(c.event) || c.event!==c.variant ||
           c.mode!=='free' || c.players!==(c.event==='duo'?4:2)))throw Error();

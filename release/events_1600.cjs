@@ -24,6 +24,7 @@ const base='http://127.0.0.1:8782/';
   await p.click('.karmaInformationSettings a[href="/about"]');
   await p.waitForSelector('[data-guide-back]');
   assert.equal(p.context().pages().length,1);
+  await p.click('.langlinks a[href="#en"]');
   await p.click('[data-guide-back]');
   await p.waitForSelector('#modal.visible .karmaInformationSettings');
   await p.click('.karmaInformationSettings a[href="/rules"]');
@@ -40,6 +41,7 @@ const base='http://127.0.0.1:8782/';
   await p.close();
   for(const [name,width,count] of [['Express',340,2],['Duo',390,4],['Chaos',1280,2]]){
    const g=await open(width);
+   await g.evaluate(()=>{TrojkeDemo.settings.refill=false;TrojkeDemo.settings.allowEqual=false;});
    await events(g);
    await g.click('#event'+name);
    await g.click('#cupBots');
