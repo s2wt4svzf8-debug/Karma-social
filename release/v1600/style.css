@@ -1,0 +1,18 @@
+#modal .kEvents{padding:2px;gap:10px}
+#modal .kEvents .modeChoices{gap:7px;margin:0}
+#modal .kEvents .modeChoice{min-height:60px;padding:9px 12px}
+#modal .kEvents .modeChoice small{line-height:1.35;white-space:normal}
+#modal .kEvents .modeNotice{margin:0;line-height:1.45;font-size:13px}
+.kWeekly{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:14px 52px 14px 15px;border-radius:16px;border:1px solid #bc9964;color:#fff4d8;background:radial-gradient(circle at 90% 60%,#67533d,transparent 55%),linear-gradient(115deg,#112339,#1d374a);display:grid;gap:4px;cursor:pointer}
+.kWeekly:after{content:"♛";z-index:-1;position:absolute;right:4px;bottom:-12px;font-size:78px;color:#ffdb8d61;transform:rotate(12deg)}
+.kWeekly small,.kScore small{letter-spacing:1.5px;font-weight:800;font-size:10px;color:#ffd98e}
+.kWeekly strong{font-size:21px}
+.kWeekly span{font-size:12px;color:#d4e4ee}
+.kWeekly:active{transform:scale(.985)}
+.kScore{display:grid;gap:5px;text-align:center;padding:11px 6px;margin:8px 0;background:#142e40;border-radius:14px;border:1px solid #c99f536e}
+.kScore b{font-size:25px;color:white;font-variant-numeric:tabular-nums}
+#kcContent .kWeeklyScore{gap:8px;border-color:#c99f53}
+#kcContent summary{cursor:pointer;color:#ffdb96;font-weight:700}
+.kBoardFilter{min-width:0;width:100%;padding:11px 12px;font:inherit;color:#fff;border:1px solid #567483;background:#0d202f;border-radius:12px}
+#kcCupOpen{color:#ffdc95;border-color:#ae8958}
+@media(max-height:700px){#modal .kEvents .modeChoice{min-height:48px;padding:6px 9px}.kWeekly{padding-block:10px}}

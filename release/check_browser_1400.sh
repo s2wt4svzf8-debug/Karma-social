@@ -11,3 +11,4 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 curl -fsS --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8782/health
 node release/resume_1400.cjs
 node release/online_1300.cjs
+node release/events_1600.cjs

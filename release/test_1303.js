@@ -17,7 +17,7 @@ vm.runInNewContext(links+fragment,{
 const live=children.find(n=>n.cls==='kmPreview kmPublic');
 const mock=children.find(n=>n.tag==='details');
 assert.deepEqual(live.children.map(a=>a.href),pages.map(p=>'/'+p));
-assert(live.children.every(a=>a.rel==='noopener'&&a.target==='_blank'));
+assert(live.children.every(a=>a.rel==='noopener'&&a.target===(process.argv.includes('--in-app')?'_self':'_blank')));
 assert.deepEqual(mock.children[1].children.map(a=>a.href),pages.map(p=>'/'+p+'?preview=slot#preview-slot'));
 for(const page of pages){
   const html=read('public/info-'+page+'-display.html');

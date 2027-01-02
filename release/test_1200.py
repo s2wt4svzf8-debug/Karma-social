@@ -6,10 +6,10 @@ from test_160 import a, ac, web, account, ClientSession, asyncio, read, choose
 import social, seasons, karma_progress as journey
 
 
-def rewards():
+def rewards(bonus=False):
     uid,_ = account()
     game = dict(matchId="weekly",phase="finished",order=[0,1],rules=dict(variant="classic"),
-                players=[dict(uid=uid,accountRound=dict(special2=2)),dict()])
+                players=[dict(uid=uid,accountRound=dict(special2=2,burns=1)),dict()])
     ac.settle(game)
     before=ac.user(uid)
     game["accountSettled"]=False
@@ -27,13 +27,13 @@ def rewards():
     xp=p["xp"]
     for goal in data["weekly"]:
         journey.claim(p,dict(accountId=uid,week=data["week"],track="weekly",id=goal["id"]),uid)
-    assert p["xp"]==xp+720 and p["journey"]["totals"]["weeks"]==1
+    assert p["xp"]==xp+(820 if bonus else 720) and p["journey"]["totals"]["weeks"]==1
     earned=journey.goals(p)["badges"]
     with patch.object(journey,"period",return_value="2099-01-05"):
         new=journey.goals(p)
         assert not any(x["n"] or x["claimed"] for x in new["weekly"])
         assert new["badges"]==earned
-    print("PASS 10 receipts, replay, forfeit, +720 XP, UTC reset and permanent achievements")
+    print("PASS 10 receipts, replay, forfeit, weekly XP, UTC reset and permanent achievements")
 
 
 async def test():
@@ -132,7 +132,7 @@ async def test():
             await x.close()
             await y.close()
             print("PASS friend invite, rollback, private lobby, real moves, XP ownership, vote, cancel and rematch")
-        rewards()
+        rewards(expected_version=="1.60.0")
         for asset in ["social.js","social.css","game.js","notifications.js","competitive.js","online.js","index.html"]:
             path=Path("public")/asset
             assert gzip.decompress(Path(str(path)+".gz").read_bytes())==path.read_bytes()

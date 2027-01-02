@@ -1,0 +1,15 @@
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{background:radial-gradient(ellipse at 50% 0,#123541,transparent 520px),#081621}
+header.kGuide{position:sticky;z-index:5;top:0;padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));background:#0b1c29;border-bottom:1px solid #335262;box-shadow:0 6px 18px #04101955}
+.kGuide nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:820px;margin:auto;height:66px}
+.kGuide a{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;min-width:44px;gap:7px;line-height:1;font-size:14px;font-weight:650}
+.kGuide .kgBrand{flex-direction:column;gap:4px;letter-spacing:.14em;font-size:19px;color:#f3d9aa}
+.kGuide .kgBrand small{font-size:8px;color:#b1c9cd;letter-spacing:.18em}
+.kGuide [data-guide-back]{justify-self:start;padding:0 10px 0 6px}
+.kGuide [data-guide-exit]{justify-self:end}
+.kGuide [data-guide-back],.kGuide [data-guide-exit]{color:#e5efee;border:1px solid #375361;background:#142d3b;border-radius:14px}
+.kGuide svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kGuide a:active{background:#234454}
+body main.wrap{max-width:800px}
+@media(max-width:365px){.kGuide a{gap:2px;font-size:13px}.kGuide .kgBrand{font-size:16px}.kGuide nav{height:60px}}
+@media(max-height:460px){.kGuide nav{height:50px}}
